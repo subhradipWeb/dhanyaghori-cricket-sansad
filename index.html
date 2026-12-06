@@ -578,19 +578,30 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   }
   upForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (upBusy || !photoEdit) return;
+    if (upBusy) return;
     var u = UP[L];
     upErr.textContent = ''; upOk.hidden = true;
     if (!upPicked) { upErr.textContent = u.need; return; }
-    if (!photoDb) { upErr.textContent = u.nodb; return; }
-    upBusy = true; upSend.disabled = true; upSend.textContent = u.sending;
+    if (!photoDb || !photoEdit) { upErr.textContent = u.nodb; return; }
+    upBusy = true; upSend.disabled = true; applyUp();
+    var guard = setTimeout(function () { finish(u.fail); }, 25000);
+    function finish(msg) {
+      clearTimeout(guard);
+      if (msg) upErr.textContent = msg;
+      upBusy = false; upSend.disabled = false; applyUp();
+    }
     upLoadImage(upPicked).then(function (im) {
-      return photoDb.collection('photos').add({ img: upShrink(im), caption: upCap.value.trim(), place: upPlace.value.trim() || PLACE, createdAt: new Date().toISOString() });
-    }).then(function () {
-      upReset(); upOk.textContent = UP[L].ok; upOk.hidden = false;
+      var img = upShrink(im);
+      var rec = { img: img, caption: upCap.value.trim(), place: upPlace.value.trim() || PLACE, createdAt: new Date().toISOString() };
+      return photoDb.collection('photos').add(rec).then(function (ref) {
+        userPics.unshift({ src: img, caption: rec.caption, place: rec.place, id: (ref && ref.id) || ('local-' + Date.now()), user: true });
+        refreshPics(); renderGrid();
+        upReset(); upOk.textContent = UP[L].ok; upOk.hidden = false;
+        finish('');
+      });
     }).catch(function (err) {
-      upErr.textContent = (err && err.message === 'read') ? u.read : u.fail;
-    }).then(function () { upBusy = false; upSend.disabled = false; applyUp(); });
+      finish((err && err.message === 'read') ? u.read : u.fail);
+    });
   });
 
   /* গ্রিড ও লাইটবক্স */
