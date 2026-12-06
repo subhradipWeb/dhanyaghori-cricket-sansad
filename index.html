@@ -1,0 +1,1155 @@
+<title>ধান্যঘোরী ক্রিকেট সংসদ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Baloo+2:wght@600;800&family=Hind+Siliguri:wght@400;500;600;700&family=Hind:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: রাতের স্টেডিয়ামের ফ্লাডলাইটের নিচে সিনেমাটিক একপাতা।
+   পেছনে canvas-এ ধুলো, আলো ও ছুটে যাওয়া বলের VFX। সামনে গ্লাস কার্ড, 3D টিল্ট ও গ্যালারি। */
+:root {
+  --bg: #050a1c; --bg2: #0a1332; --fg: #eef3ff; --muted: #9fb0d8;
+  --saffron: #ff8a3d; --green: #43c463; --blue: #4d8dff;
+  --glass: rgba(255,255,255,.06); --glass-b: rgba(255,255,255,.14);
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  color-scheme: dark;
+}
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 70%) var(--bg);
+  background-attachment: fixed;
+  color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.75; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1140px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; z-index: 2; }
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 58vmax; height: 58vmax; border-radius: 50%; filter: blur(100px); opacity: .55; animation: drift 24s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { background: #ff7a2f; top: -22vmax; left: -18vmax; }
+.aurora i:nth-child(2) { background: #22b86a; bottom: -24vmax; left: -14vmax; animation-duration: 28s; animation-delay: -6s; }
+.aurora i:nth-child(3) { background: #2f6bff; top: -10vmax; right: -22vmax; animation-duration: 26s; animation-delay: -3s; }
+.aurora i:nth-child(4) { background: #b13cff; bottom: -26vmax; right: -12vmax; opacity: .45; animation-duration: 31s; animation-delay: -10s; }
+.aurora i:nth-child(5) { background: #ff3d8b; top: 38%; left: 32%; width: 36vmax; height: 36vmax; opacity: .3; animation-duration: 34s; animation-delay: -14s; }
+@keyframes drift { to { transform: translate(9vw, -7vh) scale(1.18) rotate(20deg); } }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.beam { position: fixed; top: 0; width: 70vw; height: 100vh; z-index: 0; pointer-events: none; filter: blur(28px); mix-blend-mode: screen; opacity: .9; }
+.beam.l { left: 0; background: conic-gradient(from 108deg at 0 0, transparent 0deg, rgba(120,170,255,.22) 24deg, transparent 48deg); transform-origin: 0 0; animation: sway 9s ease-in-out infinite alternate; }
+.beam.r { right: 0; background: conic-gradient(from 204deg at 100% 0, transparent 0deg, rgba(255,160,90,.2) 24deg, transparent 48deg); transform-origin: 100% 0; animation: sway 11s ease-in-out infinite alternate-reverse; }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+#bar { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 4px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--saffron), #fff, var(--green)); }
+
+/* নেভ */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; padding-block: .6rem; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); background: rgba(5,10,28,.55); border-bottom: 1px solid var(--glass-b); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--fg); min-width: 0; }
+.brand img { width: 38px; height: 38px; border-radius: 50%; flex: none; }
+.brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; min-width: 0; gap: .3rem; margin: 0; padding: 0; }
+nav ul a { display: block; padding: .3rem .8rem; border-radius: 99px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
+nav ul a:hover { color: var(--fg); background: var(--glass); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+
+/* ভাষা বদল */
+html[lang="en"], html[lang="hi"] { --font-display: 'Baloo 2', 'Baloo Da 2', sans-serif; --font-body: 'Hind', 'Hind Siliguri', system-ui, sans-serif; }
+nav .langbar { justify-content: flex-end; padding-bottom: .45rem; }
+.lang { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; background: var(--glass); border: 1px solid var(--glass-b); }
+.lang button { font: inherit; font-size: .85rem; font-weight: 600; line-height: 1; padding: .42rem .95rem; border: 0; border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.lang button:hover { color: var(--fg); }
+.lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(110deg, var(--saffron), #ff5e62); box-shadow: 0 4px 16px rgba(255,110,60,.45); }
+
+/* সদস্যপদ */
+.mwrap { padding: clamp(1.2rem, 4vw, 2.2rem); max-width: 860px; margin-inline: auto; }
+.mgrid { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.mdrop { display: grid; gap: .7rem; justify-items: center; text-align: center; padding: 1rem; border: 2px dashed var(--glass-b); border-radius: 16px; background: rgba(255,255,255,.03); }
+.mdrop.has { border-style: solid; border-color: var(--saffron); }
+.mdrop img { width: 100%; max-width: 180px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 2px solid var(--glass-b); }
+.mdrop small { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.mfields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; min-width: 0; }
+.fld { display: grid; gap: .3rem; min-width: 0; align-content: start; }
+.fld.full { grid-column: 1 / -1; }
+.fld label, .lbl { font-weight: 600; font-size: .95rem; }
+.fld input, .fld select, .fld textarea { width: 100%; min-width: 0; font: inherit; color: var(--fg); background: rgba(255,255,255,.07); border: 1px solid var(--glass-b); border-radius: 12px; padding: .65rem .85rem; }
+.fld textarea { resize: vertical; min-height: 5.2rem; }
+.fld select option { background: #131c38; color: #eef3ff; }
+.fld input::placeholder, .fld textarea::placeholder { color: var(--muted); opacity: .75; }
+.fld input:focus-visible, .fld select:focus-visible, .fld textarea:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; border-color: transparent; }
+.fld [aria-invalid="true"] { border-color: #ff6b6b; }
+.err { color: #ff8f8f; font-size: .88rem; min-height: 0; }
+.err:empty { display: none; }
+.chk { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; color: var(--muted); }
+.chk input { width: 20px; height: 20px; margin-top: .25rem; accent-color: var(--saffron); flex: none; }
+.mact { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-top: .4rem; }
+.btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.say.ok { color: var(--green); }
+.say.warn { color: var(--saffron); }
+.cardwrap { margin-block: 1rem; }
+#mcard { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.5); border: 1px solid var(--glass-b); display: block; }
+.mdone h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 .3rem; }
+.admin { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--glass-b); }
+.admin h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 .3rem; }
+.ahead { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
+.arow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: .9rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--glass-b); }
+.arow img { width: 56px; height: 70px; object-fit: cover; border-radius: 8px; background: rgba(255,255,255,.08); }
+.ainfo { display: grid; min-width: 0; font-size: .92rem; line-height: 1.5; }
+.ainfo span, .ainfo small { color: var(--muted); overflow-wrap: anywhere; }
+.adel { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 99px; border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); cursor: pointer; }
+.adel.arm { background: #c62f3b; border-color: #c62f3b; }
+@media (max-width: 700px) { .mgrid { grid-template-columns: minmax(0, 1fr); } .mfields { grid-template-columns: minmax(0, 1fr); } }
+
+.amtrow { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .2rem; }
+.amtbtn { font: inherit; font-weight: 600; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); cursor: pointer; }
+.amtbtn:hover { border-color: var(--saffron); }
+/* ছবি যোগ করার ফর্ম */
+.upcard { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.4rem; align-items: start; padding: clamp(1.1rem, 3vw, 1.6rem); margin-bottom: 1.6rem; }
+.updrop { position: relative; display: grid; place-items: center; text-align: center; min-height: 190px; padding: 1rem; border: 2px dashed var(--glass-b); border-radius: 16px; background: rgba(255,255,255,.03); cursor: pointer; }
+.updrop:hover, .updrop:focus-visible { border-color: var(--saffron); outline: none; }
+.updrop.has { border-style: solid; border-color: var(--green); padding: 0; overflow: hidden; }
+.updrop img { width: 100%; height: 100%; max-height: 300px; object-fit: cover; display: block; }
+.updrop .hint { color: var(--muted); font-size: .88rem; }
+.upfields { display: grid; gap: .9rem; min-width: 0; align-content: start; }
+.upfields label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; min-width: 0; }
+.upfields input[type="text"] { font: inherit; font-weight: 400; color: var(--fg); background: rgba(255,255,255,.07); border: 1px solid var(--glass-b); border-radius: 12px; padding: .65rem .85rem; width: 100%; min-width: 0; }
+.upfields input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
+.uperr { color: #ff8f8f; font-size: .9rem; margin: 0; min-height: 1.2em; }
+.upok { color: var(--green); font-weight: 600; margin: 0; }
+.udel { position: absolute; top: 10px; right: 10px; z-index: 3; font: inherit; font-size: .82rem; padding: .3rem .75rem; border-radius: 99px; border: 1px solid var(--glass-b); background: rgba(5,10,28,.6); color: #fff; cursor: pointer; }
+.udel.arm { background: #c62f3b; border-color: #c62f3b; }
+.udel:disabled { opacity: .6; }
+@media (max-width: 720px) { .upcard { grid-template-columns: minmax(0, 1fr); } }
+/* গ্যালারি: ছবিগুলো একটি গোল বৃত্তে এক দিকে ঘোরে */
+.ring { position: relative; width: min(92vw, 540px); aspect-ratio: 1 / 1; margin: .8rem auto 0; }
+.ring::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; border: 1px dashed var(--glass-b); pointer-events: none; }
+.ring .shot { position: absolute; left: 0; top: 0; width: var(--s, 110px); height: var(--s, 110px); margin: 0; will-change: transform; }
+.ring .shot .tilt { height: 100%; border-radius: 50%; }
+.ring .shot img { aspect-ratio: 1 / 1; border-radius: 50%; }
+/* সোশ্যাল আইকন */
+.social { display: flex; gap: .6rem; align-items: center; }
+.social a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(10px); transition: transform .25s, box-shadow .25s, background .25s; }
+.social a svg { width: 22px; height: 22px; }
+.social a:hover { transform: translateY(-3px) scale(1.08); }
+.social a.fb:hover { background: #1877f2; box-shadow: 0 8px 24px rgba(24,119,242,.55); }
+.social a.ig:hover { background: linear-gradient(45deg, #f9a03f, #e1306c 55%, #7b3fe4); box-shadow: 0 8px 24px rgba(225,48,108,.5); }
+nav .social a { width: 38px; height: 38px; }
+nav .social a svg { width: 19px; height: 19px; }
+.hero .social { margin-top: 1.4rem; }
+footer .social { justify-content: center; margin-bottom: 1rem; }
+@media (max-width: 860px) { .hero .social { justify-content: center; } }
+@media (max-width: 520px) { nav .wrap { gap: .4rem; } nav ul a { padding-inline: .4rem; font-size: .9rem; } nav .social { gap: .35rem; } .brand { display: none; } nav .social a { width: 34px; height: 34px; } }
+
+/* হিরো */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; padding-block: 3.5rem 3rem; }
+.chip { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .9rem; border-radius: 99px; background: var(--glass); border: 1px solid var(--glass-b); font-weight: 600; font-size: .92rem; color: var(--saffron); backdrop-filter: blur(10px); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: ping 1.8s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(67,196,99,0); } 100% { box-shadow: 0 0 0 0 rgba(67,196,99,0); } }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.7rem, 8.4vw, 6.2rem); line-height: 1.12; margin: 1rem 0 .6rem; text-wrap: balance;
+  background: linear-gradient(100deg, var(--saffron) 0%, #fff 30%, var(--green) 55%, var(--blue) 75%, var(--saffron) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite; filter: drop-shadow(0 6px 28px rgba(77,141,255,.35)); }
+@keyframes shimmer { to { background-position: -250% 0; } }
+.estd { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: .04em; margin: 0 0 1rem; color: var(--fg); display: flex; align-items: center; gap: .8rem; }
+.estd::before, .estd::after { content: ""; height: 2px; width: clamp(24px, 6vw, 60px); background: linear-gradient(90deg, transparent, var(--saffron)); }
+.estd::after { background: linear-gradient(90deg, var(--green), transparent); }
+.lede { color: var(--muted); max-width: 34em; margin: 0 0 1.6rem; }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { position: relative; display: inline-block; padding: .75rem 1.6rem; border-radius: 99px; font-weight: 700; text-decoration: none; color: #fff; border: 1px solid var(--glass-b); background: var(--glass); backdrop-filter: blur(10px); transition: transform .25s, box-shadow .25s; }
+.btn.hot { border: 0; background: linear-gradient(110deg, var(--saffron), #ff5e62); box-shadow: 0 10px 30px rgba(255,110,60,.4); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(77,141,255,.35); }
+
+.logo-stage { perspective: 900px; display: grid; place-items: center; }
+.tilt { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s ease-out; }
+.orb { position: relative; width: clamp(200px, 34vw, 380px); aspect-ratio: 1; border-radius: 50%; padding: 9px; background: conic-gradient(from var(--a), var(--saffron), #fff, var(--green), var(--blue), var(--saffron)); animation: spin 6s linear infinite; }
+.orb::after { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: conic-gradient(from var(--a), var(--saffron), var(--green), var(--blue), var(--saffron)); filter: blur(46px); opacity: .45; z-index: -1; }
+.orb img { width: 100%; height: 100%; border-radius: 50%; background: #fff; transform: translateZ(40px); }
+@keyframes spin { to { --a: 360deg; } }
+
+/* টিকার */
+.ticker { border-block: 1px solid var(--glass-b); background: rgba(255,255,255,.03); overflow: hidden; position: relative; z-index: 2; }
+.ticker div { display: flex; width: max-content; animation: slide 28s linear infinite; }
+.ticker span { padding: .7rem 1.4rem; font-family: var(--font-display); font-weight: 600; white-space: nowrap; color: var(--muted); }
+.ticker span b { color: var(--saffron); margin-left: 1.4rem; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* স্ট্যাট */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 3rem 1rem; }
+.stat { text-align: center; padding: 1.3rem .8rem; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.1; background: linear-gradient(180deg, #fff, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { color: var(--muted); font-size: .95rem; }
+
+section { padding-block: 3.5rem; }
+h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.3; margin: 0 0 .3rem; text-wrap: balance; }
+h2 em { font-style: normal; color: var(--saffron); }
+.sub { color: var(--muted); margin: 0 0 2rem; max-width: 38em; }
+
+.glow { position: relative; background: var(--glass); border: 1px solid var(--glass-b); border-radius: 20px; overflow: hidden; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.glow::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(255,138,61,.24), transparent 62%); }
+.glow:hover::before { opacity: 1; }
+
+/* ক্রিকেট কার্ড */
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.card { grid-column: span 2; padding: 1.4rem 1.3rem; }
+.card:nth-child(4), .card:nth-child(5) { grid-column: span 3; }
+.card .big { font-family: var(--font-display); font-weight: 800; font-size: 3.2rem; line-height: 1; color: var(--saffron); text-shadow: 0 0 26px rgba(255,138,61,.5); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; margin: .4rem 0 .3rem; }
+.card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.card:nth-child(2) .big { color: var(--green); text-shadow: 0 0 26px rgba(67,196,99,.5); }
+.card:nth-child(3) .big { color: var(--blue); text-shadow: 0 0 26px rgba(77,141,255,.5); }
+.formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.fmt { padding: 1.1rem 1.3rem; display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.fmt b { font-family: var(--font-display); font-size: 1.3rem; }
+.fmt span { color: var(--muted); font-size: .95rem; }
+
+/* খেলা */
+.play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding: clamp(1.2rem, 4vw, 2.4rem); }
+.balls { display: flex; gap: .6rem; margin: 1.2rem 0; flex-wrap: wrap; }
+.ballslot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; border: 2px dashed var(--glass-b); color: var(--muted); }
+.ballslot.on { border: 2px solid transparent; color: #fff; background: radial-gradient(circle at 35% 30%, #ff6b5e, #a8141e); box-shadow: 0 0 18px rgba(255,80,70,.55); animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+.ballslot.out { background: radial-gradient(circle at 35% 30%, #666, #111); box-shadow: 0 0 18px rgba(255,255,255,.25); font-size: .8rem; }
+@keyframes pop { from { transform: scale(.2) rotate(-90deg); } }
+.score { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; margin: 0; }
+.score small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.say { min-height: 3.2em; color: var(--muted); margin: .4rem 0 1rem; }
+button.btn { cursor: pointer; font: inherit; font-weight: 700; }
+
+/* গ্যালারি */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1rem; }
+.shot { margin: 0; position: relative; min-width: 0; perspective: 900px; }
+.shot.big { grid-column: span 2; grid-row: span 2; }
+.shot .tilt { height: 100%; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-b); box-shadow: 0 14px 40px rgba(0,0,0,.45); background: var(--bg2); position: relative; }
+.shot button { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; width: 100%; height: 100%; }
+.shot img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .6s; }
+.shot.big img { aspect-ratio: auto; min-height: 100%; }
+.shot:hover img { transform: scale(1.07); }
+.shot .tilt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.22), transparent 60%); opacity: 0; transition: opacity .3s; }
+.shot:hover .tilt::after { opacity: 1; }
+.shot figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: .5rem .8rem; border-radius: 12px; background: rgba(5,10,28,.55); border: 1px solid var(--glass-b); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: .88rem; display: flex; justify-content: space-between; gap: .6rem; transform: translateZ(30px); pointer-events: none; }
+.shot figcaption b { color: var(--saffron); font-weight: 600; white-space: nowrap; }
+
+/* লাইটবক্স */
+.lb { position: fixed; inset: 0; z-index: 90; background: rgba(2,5,16,.94); backdrop-filter: blur(8px); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); touch-action: pan-y; animation: fade .25s; }
+@keyframes fade { from { opacity: 0; } }
+.lb[hidden] { display: none; }
+.lb .stage { display: grid; min-height: 0; }
+.lb img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 0 80px rgba(77,141,255,.3); }
+.lb p { text-align: center; margin: .7rem 0 0; font-size: .95rem; color: var(--fg); }
+.lb button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; }
+.lb .x { top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+.lb .prev { left: max(8px, env(safe-area-inset-left, 0px)); top: 50%; }
+.lb .next { right: max(8px, env(safe-area-inset-right, 0px)); top: 50%; }
+
+footer { padding-block: 2.5rem 3rem; text-align: center; color: var(--muted); border-top: 1px solid var(--glass-b); position: relative; z-index: 2; }
+footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem; }
+
+/* স্ক্রল করলে ধীরে উঠে আসা (শুধু অবস্থান বদলায়, লেখা সবসময় দৃশ্যমান) */
+@keyframes rise { from { transform: translateY(46px) scale(.97); } }
+@supports (animation-timeline: view()) { .rv { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; } }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); text-align: center; padding-top: 2rem; }
+  .logo-stage { order: -1; }
+  .estd, .btns { justify-content: center; }
+  .lede { margin-inline: auto; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .card:nth-child(4), .card:nth-child(5) { grid-column: span 1; }
+  .card:nth-child(5) { grid-column: span 2; }
+  .formats { grid-template-columns: minmax(0, 1fr); }
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav ul a { padding-inline: .55rem; }
+}
+@media (max-width: 520px) {
+  .brand span { display: none; }
+  nav ul { margin-left: auto; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card:nth-child(5) { grid-column: span 1; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .shot.big { grid-column: auto; grid-row: auto; }
+  .shot.big img { aspect-ratio: 3 / 2; }
+  .stats { gap: .5rem; }
+  .ballslot { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<div id="bar"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="beam l"></div><div class="beam r"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="wrap langbar">
+    <div class="lang" role="group" aria-label="Language / ভাষা / भाषा">
+      <button type="button" data-l="bn" aria-pressed="true">বাংলা</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+      <button type="button" data-l="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="38" height="38"><span>ধান্যঘোরী ক্রিকেট সংসদ</span></a>
+    <ul>
+      <li><a href="#cricket">ক্রিকেট</a></li>
+      <li><a href="#play">খেলুন</a></li>
+      <li><a href="#gallery">গ্যালারি</a></li>
+      <li><a href="#join" data-m="navm">সদস্যপদ</a></li>
+    </ul>
+    <div class="social"></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="chip"><i></i>রজত জয়ন্তী বর্ষ ২০২৬</span>
+      <h1>ধান্যঘোরী ক্রিকেট সংসদ</h1>
+      <p class="estd">স্থাপিত ১৯৮৮</p>
+      <p class="lede">ব্যাট, বল আর মাঠের টানে গ্রামের সবাই এক জায়গায়। ভাইচারা আর সম্প্রীতির বার্তা নিয়ে আমাদের পথচলা।</p>
+      <div class="btns">
+        <a class="btn hot" href="#gallery">ফটো গ্যালারি দেখুন</a>
+        <a class="btn" href="#play">এক ওভার খেলুন</a>
+        <a class="btn" href="#join" data-m="join">সদস্য হোন</a>
+      </div>
+      <div class="social"></div>
+    </div>
+    <div class="logo-stage" id="logoStage">
+      <div class="tilt" id="logoTilt">
+        <div class="orb"><img src="img/logo.png" alt="ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988" width="380" height="380"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<main>
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="glow stat"><b data-to="1988">১৯৮৮</b><span>সালে যাত্রা শুরু</span></div>
+      <div class="glow stat"><b data-to="38" id="years">৩৮</b><span>বছরের পথচলা</span></div>
+      <div class="glow stat"><b data-to="11">১১</b><span>ছবির গ্যালারি</span></div>
+    </div>
+  </div>
+
+  <section id="cricket">
+    <div class="wrap">
+      <h2 class="rv" data-k="hc">ক্রিকেট খেলাটা <em>কী</em></h2>
+      <p class="sub rv">যারা প্রথম মাঠে আসছে, তাদের জন্য পাঁচটি সংখ্যায় খেলার পরিচয়।</p>
+      <div class="cards">
+        <div class="glow card rv"><div class="big">১১</div><h3>জনের দল</h3><p>দুই দল মুখোমুখি। একদল ব্যাট করে রান তোলে, অন্যদল বল ও ফিল্ডিং করে।</p></div>
+        <div class="glow card rv"><div class="big">২২</div><h3>গজের পিচ</h3><p>মাঝের পিচের দুই প্রান্তে তিনটি করে স্টাম্প, তার উপরে দুটি বেল।</p></div>
+        <div class="glow card rv"><div class="big">৬</div><h3>বলে এক ওভার</h3><p>ছয়টি বৈধ বল হলে ওভার শেষ। তখন অন্য প্রান্ত থেকে নতুন বোলার আসে।</p></div>
+        <div class="glow card rv"><div class="big">৪ ও ৬</div><h3>সীমানার রান</h3><p>বল মাটি ছুঁয়ে সীমানা পেরোলে চার, সরাসরি পেরোলে ছয় রান।</p></div>
+        <div class="glow card rv"><div class="big">১০</div><h3>উইকেটে ইনিংস শেষ</h3><p>আউটের ধরন: বোল্ড, ক্যাচ, এলবিডব্লিউ, রান আউট, স্টাম্পড ও হিট উইকেট।</p></div>
+      </div>
+      <div class="formats">
+        <div class="glow fmt rv"><b>টেস্ট</b><span>পাঁচ দিনের খেলা</span></div>
+        <div class="glow fmt rv"><b>ওয়ানডে</b><span>প্রতি দল ৫০ ওভার</span></div>
+        <div class="glow fmt rv"><b>টি-টোয়েন্টি</b><span>প্রতি দল ২০ ওভার</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap">
+      <div class="glow play rv">
+        <div>
+          <h2 data-k="hp">এক ওভার <em>খেলুন</em></h2>
+          <p class="sub" style="margin-bottom:0">বোতাম চাপলেই এক বল। ছয় বলে কত রান হয় দেখুন।</p>
+        </div>
+        <div>
+          <p class="score" id="score">০ <small>রান</small> · ০ <small>উইকেট</small></p>
+          <div class="balls" id="balls" aria-live="polite"></div>
+          <p class="say" id="say">ব্যাট হাতে তৈরি তো?</p>
+          <button class="btn hot" id="bowl" type="button">বল করুন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <h2 class="rv" data-m="join">সদস্য হোন</h2>
+      <p class="sub rv" data-m="sub">আমাদের পরিবারের অংশ হতে নিচের ফর্মটি পূরণ করুন এবং একটি ছবি যোগ করুন।</p>
+      <div class="glow mwrap rv">
+        <form id="mform" novalidate>
+          <div class="mgrid">
+            <div class="fld">
+              <span class="lbl" data-m="photo">আপনার ছবি</span>
+              <div class="mdrop" id="mdrop">
+                <img id="mprev" alt="" hidden>
+                <button type="button" class="btn" id="m-photo" data-m="pick">ছবি বাছাই করুন</button>
+                <small data-m="photoHint">ছবির ফাইল (JPG, PNG)। ছবিটি নিজে থেকেই ছোট করা হবে।</small>
+                <input type="file" id="mphoto" accept="image/*" hidden>
+              </div>
+              <span class="err" id="e-photo" role="alert"></span>
+            </div>
+            <div class="mfields">
+              <div class="fld full"><label for="m-name" data-m="name">পুরো নাম</label><input id="m-name" type="text" autocomplete="name" maxlength="80" data-mp="phName" placeholder="যেমন: অমিত দাস"><span class="err" id="e-name" role="alert"></span></div>
+              <div class="fld full"><label for="m-father" data-m="father">পিতা বা অভিভাবকের নাম</label><input id="m-father" type="text" maxlength="80"><span class="err" id="e-father" role="alert"></span></div>
+              <div class="fld"><label for="m-dob" data-m="dob">জন্মতারিখ</label><input id="m-dob" type="date" min="1900-01-01" autocomplete="bday"><span class="err" id="e-dob" role="alert"></span></div>
+              <div class="fld"><label for="m-gender" data-m="gender">লিঙ্গ</label><select id="m-gender"><option value="" data-m="choose">বেছে নিন</option><option value="male" data-m="male">পুরুষ</option><option value="female" data-m="female">মহিলা</option><option value="other" data-m="other">অন্যান্য</option></select><span class="err" id="e-gender" role="alert"></span></div>
+              <div class="fld"><label for="m-mobile" data-m="mobile">মোবাইল নম্বর</label><input id="m-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-mp="phMobile" placeholder="১০ সংখ্যার নম্বর"><span class="err" id="e-mobile" role="alert"></span></div>
+              <div class="fld"><label for="m-email" data-m="email">ইমেইল (ঐচ্ছিক)</label><input id="m-email" type="email" autocomplete="email" maxlength="100" data-mp="phEmail" placeholder="name@example.com"><span class="err" id="e-email" role="alert"></span></div>
+              <div class="fld full"><label for="m-address" data-m="address">ঠিকানা</label><textarea id="m-address" maxlength="240" autocomplete="street-address" data-mp="phAddr" placeholder="গ্রাম, ডাকঘর, জেলা"></textarea><span class="err" id="e-address" role="alert"></span></div>
+              <div class="fld full"><label for="m-role" data-m="role">খেলার ভূমিকা</label><select id="m-role"><option value="" data-m="choose">বেছে নিন</option><option value="r1" data-m="r1">ব্যাটার</option><option value="r2" data-m="r2">বোলার</option><option value="r3" data-m="r3">অলরাউন্ডার</option><option value="r4" data-m="r4">উইকেটকিপার</option><option value="r5" data-m="r5">সমর্থক সদস্য</option></select><span class="err" id="e-role" role="alert"></span></div>
+              <div class="fld full"><span class="lbl" data-m="amount">ছোট অনুদান (₹)</span><div class="amtrow"><button type="button" class="amtbtn" data-amt="51">₹51</button><button type="button" class="amtbtn" data-amt="101">₹101</button><button type="button" class="amtbtn" data-amt="201">₹201</button></div><input id="m-amount" type="number" min="1" max="100000" step="1" inputmode="numeric" value="51"><span class="err" id="e-amount" role="alert"></span></div>
+              <div class="fld full"><label class="chk" for="m-decl"><input id="m-decl" type="checkbox"><span data-m="decl">আমি নিশ্চিত করছি যে উপরের তথ্য সঠিক এবং আমি সংসদের নিয়ম মেনে চলব।</span></label><span class="err" id="e-decl" role="alert"></span></div>
+            </div>
+          </div>
+          <div class="mact"><button class="btn hot" type="submit" id="msubmit" data-m="submit">আবেদন জমা দিন</button></div>
+        </form>
+        <div class="mdone" id="mdone" hidden>
+          <h3 data-m="doneTitle">আবেদন প্রস্তুত!</h3>
+          <p class="say" id="mstatus" aria-live="polite"></p>
+          <div class="cardwrap"><canvas id="mcard" role="img" aria-label=""></canvas></div>
+          <div class="mact"><button class="btn hot" type="button" id="mdl" data-m="dl">কার্ড ডাউনলোড করুন</button><button class="btn" type="button" id="magain" data-m="again">নতুন আবেদন</button></div>
+          <p class="say warn" id="mdlmsg" aria-live="polite"></p>
+        </div>
+        <div class="admin" id="madmin" hidden>
+          <div class="ahead"><div><h3 data-m="adminTitle">আবেদনের তালিকা (শুধু কর্মকর্তারা দেখতে পান)</h3><span class="sub" id="mcount" style="margin:0"></span></div><button class="btn" type="button" id="mcsv" data-m="csv">CSV ডাউনলোড</button></div>
+          <div id="mlist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2 class="rv" data-k="hg">ফটো <em>গ্যালারি</em></h2>
+      <p class="sub rv">রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানের মুহূর্তগুলো। ছবিতে ট্যাপ করলে বড় পর্দায় দেখা যাবে।</p>
+      <form class="glow upcard rv" id="upform" novalidate hidden>
+        <div class="updrop" id="updrop" role="button" tabindex="0" aria-label="ছবি বাছাই করুন">
+          <span><strong data-u="pick">ছবি বাছাই করুন</strong><br><span class="hint" data-u="hint">JPG বা PNG, যেকোনো আকারের</span></span>
+        </div>
+        <input type="file" id="upfile" accept="image/*" hidden>
+        <div class="upfields">
+          <label for="upcap"><span data-u="cap">ছবির বিবরণ (ঐচ্ছিক)</span>
+            <input type="text" id="upcap" maxlength="120" placeholder="যেমন: ফাইনাল ম্যাচের পুরস্কার বিতরণ"></label>
+          <label for="upplace"><span data-u="place">স্থান</span>
+            <input type="text" id="upplace" maxlength="120" value="ধান্যঘোরী হাইস্কুল গ্রাউন্ড"></label>
+          <p class="uperr" id="uperr" role="alert"></p>
+          <p class="upok" id="upok" role="status" hidden></p>
+          <button class="btn hot" id="upsend" type="submit" data-u="send">ছবি যোগ করুন</button>
+        </div>
+      </form>
+      <div class="ring" id="grid" aria-label="ছবির গ্যালারি"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="social"></div><b>ধান্যঘোরী ক্রিকেট সংসদ</b><br>স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬</div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ছবি বড় করে দেখা">
+  <div class="stage"><img id="lbimg" alt=""></div>
+  <p id="lbcap"></p>
+  <button class="x" id="lbx" aria-label="বন্ধ করুন">&times;</button>
+  <button class="prev" id="lbp" aria-label="আগের ছবি">&#8249;</button>
+  <button class="next" id="lbn" aria-label="পরের ছবি">&#8250;</button>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var L = 'bn', DIG = { bn: '০১২৩৪৫৬৭৮৯', en: '0123456789', hi: '०१२३४५६७८९' };
+  function bn(n) { var set = DIG[L]; return String(n).replace(/\d/g, function (d) { return set[d]; }); }
+  var PLACE = 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড', N = 11;
+
+  /* সোশ্যাল আইকন (নতুন ট্যাবে খোলে) */
+  var SOC = '<a class="fb" href="https://www.facebook.com/share/g/1R8onPEdLr/" target="_blank" rel="noopener noreferrer" aria-label="ফেসবুকে আমাদের গ্রুপ" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.7 1.8-1.7h1.5V3.4c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.4H7.6V13h2.7v8h3.2z"/></svg></a>' +
+    '<a class="ig" href="https://www.instagram.com/dcs__1988" target="_blank" rel="noopener noreferrer" aria-label="ইনস্টাগ্রামে আমাদের পেজ" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>';
+  document.querySelectorAll('.social').forEach(function (s) { s.innerHTML = SOC; });
+
+  /* ভাষা: বাংলা / English / हिन्दी */
+  var BNDIG = '০১২৩৪৫৬৭৮৯';
+  var T = {
+    bn: {
+      title: 'ধান্যঘোরী ক্রিকেট সংসদ', place: 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড', venue: 'স্থান:', runs: 'রান', wk: 'উইকেট', out: 'আউট',
+      start: 'ব্যাট হাতে তৈরি তো?', bowl: 'বল করুন', again: 'আবার খেলুন',
+      lines: { 0: 'ডট বল! বোলার খুশি।', 1: 'এক রান, স্ট্রাইক বদল।', 2: 'দুই রান, দারুণ দৌড়।', 3: 'তিন রান! ফিল্ডার ধরতে পারেনি।', 4: 'চার! বল সীমানা ছুঁয়ে গেল।', 6: 'ছয়! বল মাঠের বাইরে।', W: 'আউট! স্টাম্প উড়ে গেল।' },
+      over: function (r, w) { return 'ওভার শেষ! মোট ' + bn(r) + ' রান, ' + bn(w) + ' উইকেট।'; },
+      club: 'ধান্যঘোরী ক্রিকেট সংসদ', estd: 'স্থাপিত ১৯৮৮', jub: 'রজত জয়ন্তী বর্ষ ২০২৬',
+      alt: function (i) { return 'রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানের ছবি ' + bn(i); }, aria: function (i) { return 'ছবি ' + bn(i) + ' বড় করে দেখুন'; }, big: function (i) { return 'ছবি ' + bn(i); },
+      dialog: 'ছবি বড় করে দেখা', close: 'বন্ধ করুন', prev: 'আগের ছবি', next: 'পরের ছবি',
+      logo: 'ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988',
+      fb: 'ফেসবুকে আমাদের গ্রুপ', ig: 'ইনস্টাগ্রামে আমাদের পেজ',
+      k: { hc: 'ক্রিকেট খেলাটা <em>কী</em>', hp: 'এক ওভার <em>খেলুন</em>', hg: 'ফটো <em>গ্যালারি</em>' }
+    },
+    en: {
+      title: 'Dhanyaghori Cricket Sansad', place: 'Dhanyaghori High School Ground', venue: 'Venue:', runs: 'Runs', wk: 'Wickets', out: 'OUT',
+      start: 'Ready with the bat?', bowl: 'Bowl', again: 'Play again',
+      lines: { 0: 'Dot ball! The bowler is pleased.', 1: 'One run, strike changes.', 2: 'Two runs, great running.', 3: 'Three runs! The fielder could not stop it.', 4: 'Four! The ball races to the boundary.', 6: 'Six! Out of the ground.', W: 'OUT! The stumps are flying.' },
+      over: function (r, w) { return 'Over complete! Total ' + bn(r) + ' runs, ' + bn(w) + ' wickets.'; },
+      club: 'Dhanyaghori Cricket Sansad', estd: 'Established 1988', jub: 'Silver Jubilee Year 2026',
+      alt: function (i) { return 'Photo ' + bn(i) + ' from the Silver Jubilee Year 2026 event'; }, aria: function (i) { return 'View photo ' + bn(i) + ' larger'; }, big: function (i) { return 'Photo ' + bn(i); },
+      dialog: 'Photo viewer', close: 'Close', prev: 'Previous photo', next: 'Next photo',
+      logo: 'Dhanyaghori Cricket Sansad logo: bat and ball, two white doves, DCS letters, ESTD 1988',
+      fb: 'Our group on Facebook', ig: 'Our page on Instagram',
+      k: { hc: 'What is <em>Cricket?</em>', hp: 'Play <em>One Over</em>', hg: 'Photo <em>Gallery</em>' }
+    },
+    hi: {
+      title: 'धान्यघोरी क्रिकेट संसद', place: 'धान्यघोरी हाई स्कूल ग्राउंड', venue: 'स्थान:', runs: 'रन', wk: 'विकेट', out: 'आउट',
+      start: 'बल्ला हाथ में, तैयार हैं?', bowl: 'गेंद फेंकें', again: 'फिर खेलें',
+      lines: { 0: 'डॉट बॉल! गेंदबाज़ खुश।', 1: 'एक रन, स्ट्राइक बदली।', 2: 'दो रन, शानदार दौड़।', 3: 'तीन रन! फ़ील्डर रोक नहीं पाया।', 4: 'चौका! गेंद सीमा रेखा तक पहुँची।', 6: 'छक्का! गेंद मैदान के बाहर।', W: 'आउट! स्टंप उड़ गए।' },
+      over: function (r, w) { return 'ओवर समाप्त! कुल ' + bn(r) + ' रन, ' + bn(w) + ' विकेट।'; },
+      club: 'धान्यघोरी क्रिकेट संसद', estd: 'स्थापित १९८८', jub: 'रजत जयंती वर्ष २०२६',
+      alt: function (i) { return 'रजत जयंती वर्ष २०२६ समारोह की तस्वीर ' + bn(i); }, aria: function (i) { return 'तस्वीर ' + bn(i) + ' बड़ी करके देखें'; }, big: function (i) { return 'तस्वीर ' + bn(i); },
+      dialog: 'तस्वीर देखें', close: 'बंद करें', prev: 'पिछली तस्वीर', next: 'अगली तस्वीर',
+      logo: 'धान्यघोरी क्रिकेट संसद का लोगो: बल्ला और गेंद, दो सफ़ेद कबूतर, DCS अक्षर, ESTD 1988',
+      fb: 'फ़ेसबुक पर हमारा ग्रुप', ig: 'इंस्टाग्राम पर हमारा पेज',
+      k: { hc: 'क्रिकेट <em>क्या है</em>', hp: 'एक ओवर <em>खेलें</em>', hg: 'फ़ोटो <em>गैलरी</em>' }
+    }
+  };
+  var S = {
+    en: {
+      'ধান্যঘোরী ক্রিকেট সংসদ': 'Dhanyaghori Cricket Sansad', 'ক্রিকেট': 'Cricket', 'খেলুন': 'Play', 'গ্যালারি': 'Gallery',
+      'রজত জয়ন্তী বর্ষ ২০২৬': 'Silver Jubilee Year 2026', 'স্থাপিত ১৯৮৮': 'Established 1988',
+      'ব্যাট, বল আর মাঠের টানে গ্রামের সবাই এক জায়গায়। ভাইচারা আর সম্প্রীতির বার্তা নিয়ে আমাদের পথচলা।': 'Drawn by the bat, the ball and the field, the whole village comes together. We walk on carrying a message of brotherhood and harmony.',
+      'ফটো গ্যালারি দেখুন': 'View Photo Gallery', 'এক ওভার খেলুন': 'Play One Over',
+      'সালে যাত্রা শুরু': 'Year our journey began', 'বছরের পথচলা': 'Years of our journey', 'ছবির গ্যালারি': 'Photos in the gallery',
+      'যারা প্রথম মাঠে আসছে, তাদের জন্য পাঁচটি সংখ্যায় খেলার পরিচয়।': 'A first look at the game in five numbers, for anyone new to the field.',
+      'জনের দল': 'Players a side', 'দুই দল মুখোমুখি। একদল ব্যাট করে রান তোলে, অন্যদল বল ও ফিল্ডিং করে।': 'Two teams face off. One bats and scores runs; the other bowls and fields.',
+      'গজের পিচ': 'Yard pitch', 'মাঝের পিচের দুই প্রান্তে তিনটি করে স্টাম্প, তার উপরে দুটি বেল।': 'At each end of the central pitch stand three stumps with two bails on top.',
+      'বলে এক ওভার': 'Balls make an over', 'ছয়টি বৈধ বল হলে ওভার শেষ। তখন অন্য প্রান্ত থেকে নতুন বোলার আসে।': 'After six legal balls the over ends, and a new bowler comes in from the other end.',
+      '৪ ও ৬': '4 & 6', 'সীমানার রান': 'Boundary runs', 'বল মাটি ছুঁয়ে সীমানা পেরোলে চার, সরাসরি পেরোলে ছয় রান।': 'Four runs if the ball crosses the boundary after bouncing, six if it clears it directly.',
+      'উইকেটে ইনিংস শেষ': 'Wickets end an innings', 'আউটের ধরন: বোল্ড, ক্যাচ, এলবিডব্লিউ, রান আউট, স্টাম্পড ও হিট উইকেট।': 'Ways to be out: bowled, caught, LBW, run out, stumped and hit wicket.',
+      'টেস্ট': 'Test', 'পাঁচ দিনের খেলা': 'Five-day match', 'ওয়ানডে': 'ODI', 'প্রতি দল ৫০ ওভার': '50 overs per side', 'টি-টোয়েন্টি': 'T20', 'প্রতি দল ২০ ওভার': '20 overs per side',
+      'বোতাম চাপলেই এক বল। ছয় বলে কত রান হয় দেখুন।': 'Press the button to bowl one ball. See how many runs six balls bring.',
+      'রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানের মুহূর্তগুলো। ছবিতে ট্যাপ করলে বড় পর্দায় দেখা যাবে।': 'Moments from the Silver Jubilee Year 2026 celebration. Tap a photo to view it full screen.',
+      'স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬': 'Established 1988 · Silver Jubilee Year 2026'
+    },
+    hi: {
+      'ধান্যঘোরী ক্রিকেট সংসদ': 'धान्यघोरी क्रिकेट संसद', 'ক্রিকেট': 'क्रिकेट', 'খেলুন': 'खेलें', 'গ্যালারি': 'गैलरी',
+      'রজত জয়ন্তী বর্ষ ২০২৬': 'रजत जयंती वर्ष २०२६', 'স্থাপিত ১৯৮৮': 'स्थापित १९८८',
+      'ব্যাট, বল আর মাঠের টানে গ্রামের সবাই এক জায়গায়। ভাইচারা আর সম্প্রীতির বার্তা নিয়ে আমাদের পথচলা।': 'बल्ला, गेंद और मैदान के आकर्षण में पूरा गाँव एक जगह जुटता है। भाईचारे और सौहार्द का संदेश लेकर हम आगे बढ़ रहे हैं।',
+      'ফটো গ্যালারি দেখুন': 'फ़ोटो गैलरी देखें', 'এক ওভার খেলুন': 'एक ओवर खेलें',
+      'সালে যাত্রা শুরু': 'वह वर्ष जब हमारा सफ़र शुरू हुआ', 'বছরের পথচলা': 'वर्षों का सफ़र', 'ছবির গ্যালারি': 'गैलरी में तस्वीरें',
+      'যারা প্রথম মাঠে আসছে, তাদের জন্য পাঁচটি সংখ্যায় খেলার পরিচয়।': 'मैदान पर पहली बार आने वालों के लिए पाँच संख्याओं में खेल का परिचय।',
+      'জনের দল': 'खिलाड़ियों की टीम', 'দুই দল মুখোমুখি। একদল ব্যাট করে রান তোলে, অন্যদল বল ও ফিল্ডিং করে।': 'दो टीमें आमने-सामने होती हैं। एक टीम बल्लेबाज़ी कर रन बनाती है, दूसरी गेंदबाज़ी और फ़ील्डिंग करती है।',
+      'গজের পিচ': 'गज की पिच', 'মাঝের পিচের দুই প্রান্তে তিনটি করে স্টাম্প, তার উপরে দুটি বেল।': 'बीच की पिच के दोनों सिरों पर तीन-तीन स्टंप और उनके ऊपर दो गिल्लियाँ होती हैं।',
+      'বলে এক ওভার': 'गेंदों का एक ओवर', 'ছয়টি বৈধ বল হলে ওভার শেষ। তখন অন্য প্রান্ত থেকে নতুন বোলার আসে।': 'छह वैध गेंदों के बाद ओवर खत्म होता है और दूसरे छोर से नया गेंदबाज़ आता है।',
+      '৪ ও ৬': '४ और ६', 'সীমানার রান': 'सीमा रेखा के रन', 'বল মাটি ছুঁয়ে সীমানা পেরোলে চার, সরাসরি পেরোলে ছয় রান।': 'गेंद ज़मीन छूकर सीमा पार करे तो चार, सीधे पार करे तो छह रन।',
+      'উইকেটে ইনিংস শেষ': 'विकेट गिरने पर पारी खत्म', 'আউটের ধরন: বোল্ড, ক্যাচ, এলবিডব্লিউ, রান আউট, স্টাম্পড ও হিট উইকেট।': 'आउट होने के तरीके: बोल्ड, कैच, एलबीडब्ल्यू, रन आउट, स्टंप्ड और हिट विकेट।',
+      'টেস্ট': 'टेस्ट', 'পাঁচ দিনের খেলা': 'पाँच दिन का मैच', 'ওয়ানডে': 'वनडे', 'প্রতি দল ৫০ ওভার': 'प्रति टीम ५० ओवर', 'টি-টোয়েন্টি': 'टी-ट्वेंटी', 'প্রতি দল ২০ ওভার': 'प्रति टीम २० ओवर',
+      'বোতাম চাপলেই এক বল। ছয় বলে কত রান হয় দেখুন।': 'बटन दबाते ही एक गेंद फेंकी जाती है। देखिए छह गेंदों में कितने रन बनते हैं।',
+      'রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানের মুহূর্তগুলো। ছবিতে ট্যাপ করলে বড় পর্দায় দেখা যাবে।': 'रजत जयंती वर्ष २०२६ समारोह के पल। तस्वीर पर टैप करें, बड़ी स्क्रीन पर देखें।',
+      'স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬': 'स्थापित १९८८ · रजत जयंती वर्ष २०२६'
+    }
+  };
+  try { var sv = localStorage.getItem('dcs-lang'); if (sv === 'en' || sv === 'hi' || sv === 'bn') L = sv; } catch (e) {}
+
+  /* স্ক্রল প্রগ্রেস */
+  var bar = document.getElementById('bar');
+  function prog() { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ')'; }
+  addEventListener('scroll', prog, { passive: true }); prog();
+
+  /* বছর হিসাব */
+  var yrs = new Date().getFullYear() - 1988;
+  document.getElementById('years').dataset.to = yrs;
+
+  /* কাউন্ট-আপ */
+  var cs = document.querySelectorAll('[data-to]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var el = e.target, to = +el.dataset.to, t0 = performance.now(), d = 1500;
+        (function step(now) {
+          var p = Math.min((now - t0) / d, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          el.textContent = bn(v); if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: .6 });
+    cs.forEach(function (c) { io.observe(c); });
+  }
+
+  /* গ্লো কার্ড */
+  function glowTrack(el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+  document.querySelectorAll('.glow').forEach(glowTrack);
+
+  /* 3D টিল্ট */
+  function tilt(host, el, max, glare) {
+    host.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || reduce) return;
+      var r = host.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--ry', ((x - .5) * max * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((.5 - y) * max * 2).toFixed(2) + 'deg');
+      if (glare) { el.style.setProperty('--gx', (x * 100) + '%'); el.style.setProperty('--gy', (y * 100) + '%'); }
+    });
+    host.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  }
+  tilt(document.getElementById('logoStage'), document.getElementById('logoTilt'), 14, false);
+
+  /* গ্যালারি: ডিফল্ট ছবি ও সবার আপলোড করা ছবি একসঙ্গে */
+  var grid = document.getElementById('grid'), cur = 0;
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+  var base = [], userPics = [], pics = [];
+  for (var i = 1; i <= N; i++) base.push({ src: 'img/photo-' + (i < 10 ? '0' + i : i) + '.jpg', user: false });
+  function refreshPics() { pics = userPics.concat(base); }
+  refreshPics();
+  var photoDb = null, photoEdit = false;
+  var stripPos = 0, stripLast = 0, stripHover = false, stripFocus = false, stripTouch = 0;
+  var ringAng = 0, ringR = 0, ringS = 0;
+  function ringLayout() {
+    var W = grid.clientWidth; if (!W) return;
+    ringS = Math.round(Math.min(124, W * 0.21));
+    ringR = (W - ringS) / 2 - 6;
+    grid.style.setProperty('--s', ringS + 'px');
+    placeRing();
+  }
+  function placeRing() {
+    var kids = grid.children, n = kids.length; if (!n || !ringR) return;
+    var c = (grid.clientWidth - ringS) / 2;
+    for (var i = 0; i < n; i++) {
+      var a = ringAng + i * 2 * Math.PI / n;
+      kids[i].style.transform = 'translate(' + (c + Math.sin(a) * ringR).toFixed(1) + 'px,' + (c - Math.cos(a) * ringR).toFixed(1) + 'px)';
+      kids[i].style.zIndex = Math.round((1 - Math.cos(a)) * 50);
+    }
+  }
+  function stripTick(now) {
+    var dt = Math.min(now - stripLast, 50); stripLast = now;
+    var hold = stripHover || stripFocus || stripTouch > Date.now() || reduce;
+    if (!hold && ringR) { ringAng += dt * 0.00012; placeRing(); }
+    requestAnimationFrame(stripTick);
+  }
+
+  /* ছবি যোগ করার ফর্ম */
+  var UP = {
+    bn: { pick: 'ছবি বাছাই করুন', hint: 'JPG বা PNG, যেকোনো আকারের', cap: 'ছবির বিবরণ (ঐচ্ছিক)', capPh: 'যেমন: ফাইনাল ম্যাচের পুরস্কার বিতরণ', place: 'স্থান', send: 'ছবি যোগ করুন', sending: 'যোগ হচ্ছে…', need: 'আগে একটি ছবি বাছাই করুন।', notImg: 'শুধু ছবির ফাইল বাছাই করুন।', big: 'ফাইলটি অনেক বড়। ২৫ এমবির ছোট ছবি দিন।', nodb: 'এখন ছবি যোগ করার ব্যবস্থা চালু নেই। একটু পরে আবার চেষ্টা করুন।', read: 'এই ছবিটি পড়া যায়নি। অন্য ছবি দিন।', fail: 'ছবিটি যোগ করা যায়নি। আবার চেষ্টা করুন।', ok: 'ছবিটি যোগ হয়েছে। নিচের গ্যালারিতে দেখুন।', del: 'মুছুন', sure: 'নিশ্চিত?' },
+    en: { pick: 'Choose a photo', hint: 'JPG or PNG, any size', cap: 'Caption (optional)', capPh: 'e.g. Final match award ceremony', place: 'Venue', send: 'Add photo', sending: 'Adding…', need: 'Choose a photo first.', notImg: 'Please choose an image file.', big: 'That file is too large. Choose an image under 25 MB.', nodb: 'Adding photos is not available right now. Please try again later.', read: 'That photo could not be read. Try another.', fail: 'The photo could not be added. Please try again.', ok: 'Photo added. See it in the gallery below.', del: 'Delete', sure: 'Sure?' },
+    hi: { pick: 'फ़ोटो चुनें', hint: 'JPG या PNG, कोई भी आकार', cap: 'विवरण (वैकल्पिक)', capPh: 'जैसे: फ़ाइनल मैच का पुरस्कार वितरण', place: 'स्थान', send: 'फ़ोटो जोड़ें', sending: 'जोड़ा जा रहा है…', need: 'पहले एक फ़ोटो चुनें।', notImg: 'केवल तस्वीर की फ़ाइल चुनें।', big: 'फ़ाइल बहुत बड़ी है। 25 MB से छोटी तस्वीर दें।', nodb: 'अभी फ़ोटो जोड़ने की सुविधा उपलब्ध नहीं है। बाद में फिर कोशिश करें।', read: 'यह फ़ोटो पढ़ी नहीं जा सकी। दूसरी फ़ोटो दें।', fail: 'फ़ोटो जोड़ी नहीं जा सकी। फिर कोशिश करें।', ok: 'फ़ोटो जुड़ गई। नीचे गैलरी में देखें।', del: 'हटाएँ', sure: 'पक्का?' }
+  };
+  var upForm = document.getElementById('upform'), upFile = document.getElementById('upfile'), upDrop = document.getElementById('updrop'), upCap = document.getElementById('upcap'), upPlace = document.getElementById('upplace'), upSend = document.getElementById('upsend'), upErr = document.getElementById('uperr'), upOk = document.getElementById('upok');
+  var upPicked = null, upBusy = false;
+  function applyUp() {
+    var u = UP[L];
+    document.querySelectorAll('#upform [data-u]').forEach(function (el) { el.textContent = u[el.dataset.u]; });
+    upCap.placeholder = u.capPh; upDrop.setAttribute('aria-label', u.pick);
+    upSend.textContent = upBusy ? u.sending : u.send;
+  }
+  function upReset() {
+    upPicked = null; upFile.value = ''; upDrop.classList.remove('has');
+    upDrop.innerHTML = '<span><strong data-u="pick"></strong><br><span class="hint" data-u="hint"></span></span>';
+    upCap.value = ''; applyUp();
+  }
+  function upPick(f) {
+    upErr.textContent = ''; upOk.hidden = true;
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { upErr.textContent = UP[L].notImg; return; }
+    if (f.size > 25 * 1024 * 1024) { upErr.textContent = UP[L].big; return; }
+    upPicked = f;
+    upDrop.classList.add('has'); upDrop.textContent = '';
+    var im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f); upDrop.appendChild(im);
+  }
+  upFile.addEventListener('change', function () { upPick(upFile.files && upFile.files[0]); });
+  upDrop.addEventListener('click', function () { upFile.click(); });
+  upDrop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); upFile.click(); } });
+  ['dragenter', 'dragover'].forEach(function (t) { upDrop.addEventListener(t, function (e) { e.preventDefault(); upDrop.style.borderColor = 'var(--saffron)'; }); });
+  ['dragleave', 'drop'].forEach(function (t) { upDrop.addEventListener(t, function (e) { e.preventDefault(); upDrop.style.borderColor = ''; }); });
+  upDrop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) upPick(f); });
+  function upLoadImage(f) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('read')); };
+      im.src = u;
+    });
+  }
+  function upShrink(im) {
+    var max = 1000, q = 0.78, out = null;
+    for (var pass = 0; pass < 5; pass++) {
+      var sc = Math.min(1, max / Math.max(im.width, im.height));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      out = c.toDataURL('image/jpeg', q);
+      if (out.length <= 230000) return out;
+      max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
+    }
+    return out;
+  }
+  upForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (upBusy || !photoEdit) return;
+    var u = UP[L];
+    upErr.textContent = ''; upOk.hidden = true;
+    if (!upPicked) { upErr.textContent = u.need; return; }
+    if (!photoDb) { upErr.textContent = u.nodb; return; }
+    upBusy = true; upSend.disabled = true; upSend.textContent = u.sending;
+    upLoadImage(upPicked).then(function (im) {
+      return photoDb.collection('photos').add({ img: upShrink(im), caption: upCap.value.trim(), place: upPlace.value.trim() || PLACE, createdAt: new Date().toISOString() });
+    }).then(function () {
+      upReset(); upOk.textContent = UP[L].ok; upOk.hidden = false;
+    }).catch(function (err) {
+      upErr.textContent = (err && err.message === 'read') ? u.read : u.fail;
+    }).then(function () { upBusy = false; upSend.disabled = false; applyUp(); });
+  });
+
+  /* গ্রিড ও লাইটবক্স */
+  function renderGrid() {
+    var t = T[L], total = pics.length, u = UP[L];
+    grid.textContent = '';
+    /* ছবিগুলো দুইবার বসানো হয়, যাতে স্লাইডার নিরবচ্ছিন্নভাবে ঘোরে */
+    pics.forEach(function (p, k) {
+        var fig = document.createElement('figure'); fig.className = 'shot';
+        var tl = document.createElement('div'); tl.className = 'tilt';
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t.aria(k + 1));
+        var im = document.createElement('img'); im.src = p.src; im.loading = 'lazy'; im.decoding = 'async';
+        im.alt = p.user ? (p.caption || t.club) : t.alt(k + 1);
+        b.appendChild(im); tl.appendChild(b);
+        if (p.user && photoEdit) {
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'udel'; del.textContent = u.del;
+          var armed = null;
+          del.addEventListener('click', function () {
+            if (!armed) { del.textContent = u.sure; del.classList.add('arm'); armed = setTimeout(function () { armed = null; del.textContent = u.del; del.classList.remove('arm'); }, 3000); return; }
+            clearTimeout(armed); del.disabled = true;
+            photoDb.doc('photos/' + p.id).delete().catch(function () { del.disabled = false; del.textContent = u.del; del.classList.remove('arm'); });
+          });
+          tl.appendChild(del);
+        }
+        fig.appendChild(tl); grid.appendChild(fig);
+        tilt(fig, tl, 6, true);
+        (function (idx) { b.addEventListener('click', function () { show(idx); }); })(k);
+    });
+    ringLayout();
+  }
+  function lbText(k) {
+    var t = T[L], p = pics[k];
+    return t.venue + ' ' + (p.user ? (p.place || PLACE) : t.place) + '  ·  ' + bn(k + 1) + ' / ' + bn(pics.length);
+  }
+  function show(k) {
+    var n = pics.length; if (!n) return;
+    cur = ((k % n) + n) % n;
+    var p = pics[cur];
+    lbimg.src = p.src; lbimg.alt = p.user ? (p.caption || T[L].club) : T[L].big(cur + 1);
+    lbcap.textContent = lbText(cur);
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    var nx = pics[(cur + 1) % n]; if (nx) new Image().src = nx.src;
+  }
+  function hide() { lb.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('lbx').addEventListener('click', hide);
+  document.getElementById('lbp').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lbn').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) hide(); });
+  var sx = null;
+  lb.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  lb.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1)); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') hide(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  /* সবার আপলোড করা ছবি লাইভ: নতুন ছবি এলেই গ্যালারিতে যোগ হয় */
+  renderGrid();
+  grid.addEventListener('pointerenter', function () { stripHover = true; });
+  grid.addEventListener('pointerleave', function () { stripHover = false; });
+  grid.addEventListener('focusin', function () { stripFocus = true; });
+  grid.addEventListener('focusout', function () { stripFocus = false; });
+  grid.addEventListener('touchstart', function () { stripTouch = Infinity; }, { passive: true });
+  grid.addEventListener('touchend', function () { stripTouch = Date.now() + 1500; }, { passive: true });
+  grid.addEventListener('touchcancel', function () { stripTouch = Date.now() + 1500; }, { passive: true });
+  stripLast = performance.now();
+  window.addEventListener('resize', ringLayout);
+  requestAnimationFrame(stripTick);
+  Promise.all([cap('db'), cap('user')]).then(function (r) {
+    photoDb = r[0]; var usr = r[1];
+    if (!photoDb || !usr) return;
+    return usr.canEdit().then(function (c) { photoEdit = !!c; }, function () {});
+  }).then(function () {
+    if (!photoDb) return;
+    upForm.hidden = !photoEdit;
+    photoDb.collection('photos').orderBy('createdAt', 'desc').limit(300).onSnapshot(function (snap) {
+      userPics = snap.docs.map(function (d) {
+        var o = d.data() || {};
+        return { src: o.img, caption: o.caption || '', place: o.place || '', id: d.id, user: true };
+      }).filter(function (p) { return typeof p.src === 'string' && p.src.indexOf('data:image/jpeg;base64,') === 0; });
+      refreshPics(); renderGrid();
+    }, function () {});
+  });
+
+  /* এক ওভার */
+  var outs = [0, 1, 1, 2, 3, 4, 4, 6, 'W'], hist = [];
+  var ballsEl = document.getElementById('balls'), scoreEl = document.getElementById('score'), sayEl = document.getElementById('say'), bowlBtn = document.getElementById('bowl');
+  function slotFill(slot, o) { slot.className = 'ballslot on' + (o === 'W' ? ' out' : ''); slot.textContent = o === 'W' ? T[L].out : bn(o); }
+  function gameText() {
+    var r = 0, w = 0; hist.forEach(function (o) { if (o === 'W') w++; else r += o; });
+    scoreEl.innerHTML = bn(r) + ' <small>' + T[L].runs + '</small> · ' + bn(w) + ' <small>' + T[L].wk + '</small>';
+    sayEl.textContent = hist.length === 0 ? T[L].start : (hist.length >= 6 ? T[L].over(r, w) : T[L].lines[hist[hist.length - 1]]);
+    bowlBtn.textContent = hist.length >= 6 ? T[L].again : T[L].bowl;
+  }
+  function gameRender() {
+    ballsEl.innerHTML = '';
+    for (var k = 0; k < 6; k++) { var s = document.createElement('div'); s.className = 'ballslot'; if (k < hist.length) slotFill(s, hist[k]); ballsEl.appendChild(s); }
+    gameText();
+  }
+  bowlBtn.addEventListener('click', function () {
+    if (hist.length >= 6) { hist = []; gameRender(); return; }
+    var o = outs[Math.floor(Math.random() * outs.length)];
+    slotFill(ballsEl.children[hist.length], o); hist.push(o); gameText();
+  });
+
+  /* সদস্যপদ আবেদন */
+  var M = {
+    bn: {
+      navm: 'সদস্যপদ', join: 'সদস্য হোন', sub: 'আমাদের পরিবারের অংশ হতে নিচের ফর্মটি পূরণ করুন এবং একটি ছবি যোগ করুন।',
+      photo: 'আপনার ছবি', pick: 'ছবি বাছাই করুন', change: 'ছবি বদলান', photoHint: 'ছবির ফাইল (JPG, PNG)। ছবিটি নিজে থেকেই ছোট করা হবে।',
+      name: 'পুরো নাম', father: 'পিতা বা অভিভাবকের নাম', dob: 'জন্মতারিখ', gender: 'লিঙ্গ', choose: 'বেছে নিন', male: 'পুরুষ', female: 'মহিলা', other: 'অন্যান্য',
+      mobile: 'মোবাইল নম্বর', email: 'ইমেইল (ঐচ্ছিক)', address: 'ঠিকানা', role: 'খেলার ভূমিকা',
+      r1: 'ব্যাটার', r2: 'বোলার', r3: 'অলরাউন্ডার', r4: 'উইকেটকিপার', r5: 'সমর্থক সদস্য',
+      decl: 'আমি নিশ্চিত করছি যে উপরের তথ্য সঠিক এবং আমি সংসদের নিয়ম মেনে চলব।', submit: 'আবেদন জমা দিন', sending: 'জমা হচ্ছে…',
+      phName: 'যেমন: অমিত দাস', phMobile: '১০ সংখ্যার নম্বর', phAddr: 'গ্রাম, ডাকঘর, জেলা', phEmail: 'name@example.com',
+      ePhoto: 'একটি ছবি যোগ করুন', ePhotoType: 'শুধু ছবির ফাইল বাছাই করুন', ePhotoRead: 'ছবিটি পড়া যায়নি, অন্য ছবি দিন', eName: 'পুরো নাম লিখুন', eFather: 'পিতা বা অভিভাবকের নাম লিখুন',
+      eDob: 'সঠিক জন্মতারিখ দিন', eGender: 'লিঙ্গ বেছে নিন', eMobile: '১০ সংখ্যার সঠিক মোবাইল নম্বর দিন', eEmail: 'সঠিক ইমেইল দিন', eAddr: 'ঠিকানা লিখুন', eRole: 'খেলার ভূমিকা বেছে নিন', eDecl: 'নিশ্চিত করতে টিক দিন', amount: 'ছোট অনুদান (₹)', eAmount: 'অনুদানের পরিমাণ লিখুন (১ থেকে ১,০০,০০০)',
+      doneTitle: 'আবেদন প্রস্তুত!', regNo: 'আবেদন নম্বর', applied: 'আবেদনের তারিখ', cardTitle: 'সদস্যপদ আবেদন',
+      saved: 'আপনার আবেদন সংসদের তালিকায় জমা হয়েছে। কার্ডটি সংরক্ষণ করে রাখুন।',
+      notSaved: 'আবেদন সরাসরি জমা নেওয়া যায়নি। কার্ডটি ডাউনলোড করে সংসদের কর্মকর্তাদের কাছে পাঠান।',
+      dl: 'কার্ড ডাউনলোড করুন', again: 'নতুন আবেদন', dlFail: 'এখানে ডাউনলোড করা গেল না। কার্ডের স্ক্রিনশট নিয়ে রাখুন।',
+      adminTitle: 'আবেদনের তালিকা (শুধু কর্মকর্তারা দেখতে পান)', total: 'মোট', csv: 'CSV ডাউনলোড', del: 'মুছুন', sure: 'নিশ্চিত?', empty: 'এখনও কোনো আবেদন আসেনি।', loading: 'লোড হচ্ছে…', adminErr: 'তালিকা আনা যায়নি।'
+    },
+    en: {
+      navm: 'Membership', join: 'Become a Member', sub: 'Fill in the form below and add a photo to become part of our family.',
+      photo: 'Your photo', pick: 'Choose photo', change: 'Change photo', photoHint: 'An image file (JPG, PNG). It is resized automatically.',
+      name: 'Full name', father: "Father's or guardian's name", dob: 'Date of birth', gender: 'Gender', choose: 'Select', male: 'Male', female: 'Female', other: 'Other',
+      mobile: 'Mobile number', email: 'Email (optional)', address: 'Address', role: 'Playing role',
+      r1: 'Batter', r2: 'Bowler', r3: 'All-rounder', r4: 'Wicketkeeper', r5: 'Supporter member',
+      decl: 'I confirm that the details above are correct and I will follow the rules of the Sansad.', submit: 'Submit application', sending: 'Submitting…',
+      phName: 'e.g. Amit Das', phMobile: '10-digit number', phAddr: 'Village, post office, district', phEmail: 'name@example.com',
+      ePhoto: 'Add a photo', ePhotoType: 'Choose an image file', ePhotoRead: 'That photo could not be read. Try another.', eName: 'Enter your full name', eFather: "Enter your father's or guardian's name",
+      eDob: 'Enter a valid date of birth', eGender: 'Choose your gender', eMobile: 'Enter a valid 10-digit mobile number', eEmail: 'Enter a valid email', eAddr: 'Enter your address', eRole: 'Choose your playing role', eDecl: 'Tick to confirm', amount: 'Small contribution (₹)', eAmount: 'Enter an amount from 1 to 1,00,000',
+      doneTitle: 'Application ready!', regNo: 'Application no.', applied: 'Applied on', cardTitle: 'Membership Application',
+      saved: 'Your application has been added to the Sansad list. Keep the card safe.',
+      notSaved: 'The application could not be submitted directly from this page. Download the card and send it to the Sansad officials.',
+      dl: 'Download card', again: 'New application', dlFail: 'Download is not available here. Please take a screenshot of the card.',
+      adminTitle: 'Applications (visible to officials only)', total: 'Total', csv: 'Download CSV', del: 'Delete', sure: 'Sure?', empty: 'No applications yet.', loading: 'Loading…', adminErr: 'Could not load the list.'
+    },
+    hi: {
+      navm: 'सदस्यता', join: 'सदस्य बनें', sub: 'हमारे परिवार का हिस्सा बनने के लिए नीचे का फ़ॉर्म भरें और एक फ़ोटो जोड़ें।',
+      photo: 'आपकी फ़ोटो', pick: 'फ़ोटो चुनें', change: 'फ़ोटो बदलें', photoHint: 'तस्वीर की फ़ाइल (JPG, PNG)। फ़ोटो अपने आप छोटी कर दी जाएगी।',
+      name: 'पूरा नाम', father: 'पिता या अभिभावक का नाम', dob: 'जन्मतिथि', gender: 'लिंग', choose: 'चुनें', male: 'पुरुष', female: 'महिला', other: 'अन्य',
+      mobile: 'मोबाइल नंबर', email: 'ईमेल (वैकल्पिक)', address: 'पता', role: 'खेल की भूमिका',
+      r1: 'बल्लेबाज़', r2: 'गेंदबाज़', r3: 'ऑलराउंडर', r4: 'विकेटकीपर', r5: 'समर्थक सदस्य',
+      decl: 'मैं पुष्टि करता/करती हूँ कि ऊपर की जानकारी सही है और मैं संसद के नियमों का पालन करूँगा/करूँगी।', submit: 'आवेदन जमा करें', sending: 'जमा हो रहा है…',
+      phName: 'जैसे: अमित दास', phMobile: '10 अंकों का नंबर', phAddr: 'गाँव, डाकघर, ज़िला', phEmail: 'name@example.com',
+      ePhoto: 'एक फ़ोटो जोड़ें', ePhotoType: 'कोई तस्वीर चुनें', ePhotoRead: 'यह फ़ोटो पढ़ी नहीं जा सकी। दूसरी चुनें।', eName: 'पूरा नाम लिखें', eFather: 'पिता या अभिभावक का नाम लिखें',
+      eDob: 'सही जन्मतिथि दें', eGender: 'लिंग चुनें', eMobile: '10 अंकों का सही मोबाइल नंबर दें', eEmail: 'सही ईमेल दें', eAddr: 'पता लिखें', eRole: 'खेल की भूमिका चुनें', eDecl: 'पुष्टि के लिए टिक करें', amount: 'छोटा योगदान (₹)', eAmount: 'राशि 1 से 1,00,000 के बीच लिखें',
+      doneTitle: 'आवेदन तैयार!', regNo: 'आवेदन संख्या', applied: 'आवेदन की तारीख़', cardTitle: 'सदस्यता आवेदन',
+      saved: 'आपका आवेदन संसद की सूची में जमा हो गया है। कार्ड संभालकर रखें।',
+      notSaved: 'आवेदन सीधे इस पेज से जमा नहीं हो सका। कार्ड डाउनलोड करके संसद के पदाधिकारियों को भेजें।',
+      dl: 'कार्ड डाउनलोड करें', again: 'नया आवेदन', dlFail: 'यहाँ डाउनलोड नहीं हो सका। कार्ड का स्क्रीनशॉट ले लें।',
+      adminTitle: 'आवेदनों की सूची (केवल पदाधिकारियों को दिखती है)', total: 'कुल', csv: 'CSV डाउनलोड', del: 'हटाएँ', sure: 'पक्का?', empty: 'अभी कोई आवेदन नहीं आया।', loading: 'लोड हो रहा है…', adminErr: 'सूची नहीं मिल सकी।'
+    }
+  };
+  var LOC = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
+  var mform = document.getElementById('mform'), mDone = document.getElementById('mdone'), mCard = document.getElementById('mcard'), mStatus = document.getElementById('mstatus'), mDlMsg = document.getElementById('mdlmsg');
+  var mFile = document.getElementById('mphoto'), mPrev = document.getElementById('mprev'), mPick = document.getElementById('m-photo'), mSub = document.getElementById('msubmit');
+  var mAdmin = document.getElementById('madmin'), mList = document.getElementById('mlist'), mCount = document.getElementById('mcount');
+  var photoData = null, lastRec = null, lastSaved = false, dbApi = null, uid = null, isAdmin = false, adminDocs = null, adminFailed = false, errKeys = {}, busy = false;
+  function cap(n) { try { return (window.claude && window.claude.use) ? window.claude.use(n).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+  function $(id) { return document.getElementById(id); }
+  function fmtDate(s) { try { var d = new Date(String(s).length === 10 ? s + 'T00:00:00' : s); return d.toLocaleDateString(LOC[L], { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return s; } }
+  $('m-dob').max = new Date().toISOString().slice(0, 10);
+
+  function setErr(id, key) {
+    errKeys[id] = key || null;
+    var el = $('e-' + id), inp = $('m-' + id);
+    if (el) el.textContent = key ? M[L][key] : '';
+    if (inp) inp.setAttribute('aria-invalid', key ? 'true' : 'false');
+  }
+
+  /* ছবি বাছাই ও ছোট করা */
+  function loadBitmap(f) {
+    if (window.createImageBitmap) { return createImageBitmap(f, { imageOrientation: 'from-image' }).catch(function () { return viaImg(f); }); }
+    return viaImg(f);
+  }
+  function viaImg(f) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('img')); };
+      im.src = u;
+    });
+  }
+  mPick.addEventListener('click', function () { mFile.click(); });
+  mFile.addEventListener('change', function () {
+    var f = mFile.files && mFile.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type)) { setErr('photo', 'ePhotoType'); return; }
+    loadBitmap(f).then(function (bm) {
+      var w = bm.width, h = bm.height, tw = 400, th = 500, sc = Math.max(tw / w, th / h), sw = tw / sc, sh = th / sc;
+      var c = document.createElement('canvas'); c.width = tw; c.height = th;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, tw, th);
+      x.drawImage(bm, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, tw, th);
+      photoData = c.toDataURL('image/jpeg', 0.82);
+      mPrev.src = photoData; mPrev.hidden = false; $('mdrop').classList.add('has');
+      mPick.textContent = M[L].change; setErr('photo', null);
+    }).catch(function () { setErr('photo', 'ePhotoRead'); });
+  });
+
+  /* যাচাই */
+  function cleanMobile(s) { var d = String(s).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; }
+  function validate() {
+    var v = { amount: parseInt($('m-amount').value, 10), name: $('m-name').value.trim(), father: $('m-father').value.trim(), dob: $('m-dob').value, gender: $('m-gender').value, mobile: cleanMobile($('m-mobile').value), email: $('m-email').value.trim(), address: $('m-address').value.trim(), role: $('m-role').value, decl: $('m-decl').checked };
+    var first = null;
+    function chk(id, ok, key) { setErr(id, ok ? null : key); if (!ok && !first) first = id; }
+    chk('photo', !!photoData, 'ePhoto'); chk('name', v.name.length >= 2, 'eName'); chk('father', v.father.length >= 2, 'eFather');
+    chk('dob', !!v.dob && v.dob <= new Date().toISOString().slice(0, 10) && v.dob >= '1900-01-01', 'eDob');
+    chk('amount', v.amount >= 1 && v.amount <= 100000, 'eAmount'); chk('gender', !!v.gender, 'eGender'); chk('mobile', /^[6-9]\d{9}$/.test(v.mobile), 'eMobile');
+    chk('email', !v.email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email), 'eEmail'); chk('address', v.address.length >= 5, 'eAddr'); chk('role', !!v.role, 'eRole'); chk('decl', v.decl, 'eDecl');
+    if (first) { var el = $('m-' + first); if (el) el.focus(); return null; }
+    return v;
+  }
+  ['name', 'father', 'dob', 'gender', 'mobile', 'email', 'address', 'role', 'decl', 'amount'].forEach(function (id) {
+    var el = $('m-' + id); el.addEventListener('input', function () { if (errKeys[id]) setErr(id, null); }); el.addEventListener('change', function () { if (errKeys[id]) setErr(id, null); });
+  });
+
+  document.querySelectorAll('.amtbtn').forEach(function (b) {
+    b.addEventListener('click', function () { $('m-amount').value = b.dataset.amt; setErr('amount', null); });
+  });
+  /* কার্ড আঁকা (PNG হিসেবে ডাউনলোডও হয়) */
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function fit(x, s, maxW) { s = String(s); if (x.measureText(s).width <= maxW) return s; while (s.length > 1 && x.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; }
+  function loadImg(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
+  function drawCard(rec) {
+    var t = T[L], m = M[L];
+    var fonts = []; try { fonts = [document.fonts.load('600 28px "Hind Siliguri"'), document.fonts.load('800 38px "Baloo Da 2"'), document.fonts.load('600 28px "Hind"'), document.fonts.load('800 38px "Baloo 2"')]; } catch (e) {}
+    return Promise.all(fonts.concat([loadImg('img/logo.png'), loadImg(rec.photo)])).then(function (r) {
+      var logo = r[r.length - 2], ph = r[r.length - 1];
+      var fb = L === 'bn' ? '"Hind Siliguri","Hind"' : '"Hind","Hind Siliguri"', fd = L === 'bn' ? '"Baloo Da 2","Baloo 2"' : '"Baloo 2","Baloo Da 2"';
+      var W = 1000, H = 620; mCard.width = W; mCard.height = H;
+      var x = mCard.getContext('2d');
+      var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0a1332'); g.addColorStop(1, '#14307f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      var b1 = x.createRadialGradient(900, 60, 10, 900, 60, 380); b1.addColorStop(0, 'rgba(255,138,61,.35)'); b1.addColorStop(1, 'rgba(255,138,61,0)'); x.fillStyle = b1; x.fillRect(0, 0, W, H);
+      var b2 = x.createRadialGradient(60, 600, 10, 60, 600, 380); b2.addColorStop(0, 'rgba(67,196,99,.3)'); b2.addColorStop(1, 'rgba(67,196,99,0)'); x.fillStyle = b2; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#ff8a3d'; x.fillRect(0, 0, W / 3, 12); x.fillStyle = '#ffffff'; x.fillRect(W / 3, 0, W / 3, 12); x.fillStyle = '#43c463'; x.fillRect(2 * W / 3, 0, W / 3, 12);
+      if (logo) { x.save(); x.beginPath(); x.arc(95, 100, 55, 0, 6.2832); x.clip(); x.drawImage(logo, 40, 45, 110, 110); x.restore(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.beginPath(); x.arc(95, 100, 56, 0, 6.2832); x.stroke(); }
+      x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '800 40px ' + fd + ',sans-serif'; x.fillText(fit(x, t.club, 720), 175, 92);
+      x.fillStyle = '#ff8a3d'; x.font = '600 26px ' + fb + ',sans-serif'; x.fillText(m.cardTitle + '  ·  ' + t.estd, 175, 132);
+      if (ph) { x.save(); rr(x, 700, 185, 260, 325, 18); x.clip(); x.drawImage(ph, 700, 185, 260, 325); x.restore(); x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 4; rr(x, 700, 185, 260, 325, 18); x.stroke(); }
+      function field(label, val, cx, cy, w) {
+        x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(label, cx, cy);
+        x.fillStyle = '#fff'; x.font = '600 28px ' + fb + ',sans-serif'; x.fillText(fit(x, val, w), cx, cy + 36);
+      }
+      var gl = rec.gender === 'male' ? m.male : (rec.gender === 'female' ? m.female : m.other);
+      field(m.name, rec.name, 40, 205, 300); field(m.father, rec.father, 370, 205, 300);
+      field(m.dob, fmtDate(rec.dob), 40, 285, 300); field(m.mobile, bn(rec.mobile), 370, 285, 300);
+      field(m.role, m[rec.role] || '', 40, 365, 300); field(m.gender, gl, 370, 365, 300);
+      x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.address, 40, 445);
+      x.fillStyle = '#fff'; x.font = '600 26px ' + fb + ',sans-serif';
+      var words = String(rec.address).split(/\s+/), line = '', ly = 480, lines = 0;
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (x.measureText(test).width > 620 && line) { x.fillText(line, 40, ly); line = words[i]; ly += 34; lines++; if (lines >= 2) { break; } } else line = test;
+      }
+      if (lines < 2) x.fillText(fit(x, line, 620), 40, ly); else x.fillText(fit(x, line + ' …', 620), 40, ly);
+      x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(40, 560); x.lineTo(960, 560); x.stroke();
+      x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.regNo, 40, 595);
+      x.fillStyle = '#fff'; x.font = '700 26px ' + fb + ',sans-serif'; x.fillText(rec.regNo, 215, 595);
+      x.textAlign = 'right'; x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.applied + ': ' + fmtDate(rec.createdAt), 960, 595); x.textAlign = 'left';
+      mCard.setAttribute('aria-label', m.cardTitle + ': ' + rec.name + ', ' + rec.regNo);
+    });
+  }
+  function setStatus() { if (!lastRec) return; mStatus.textContent = lastSaved ? M[L].saved : M[L].notSaved; mStatus.className = 'say ' + (lastSaved ? 'ok' : 'warn'); }
+
+  /* জমা দেওয়া */
+  mform.addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (busy) return;
+    var v = validate(); if (!v) return;
+    busy = true; mSub.disabled = true; mSub.textContent = M[L].sending;
+    var rec = { regNo: 'DCS-' + new Date().getFullYear() + '-' + Date.now().toString(36).slice(-5).toUpperCase(), amount: v.amount, name: v.name, father: v.father, dob: v.dob, gender: v.gender, mobile: v.mobile, email: v.email, address: v.address, role: v.role, photo: photoData, lang: L, createdAt: new Date().toISOString() };
+    var save = Promise.resolve(false);
+    if (dbApi && uid) {
+      save = (function () { try { return dbApi.doc('applications/' + (isAdmin ? rec.regNo : uid)).set(rec).then(function () { return true; }, function () { return false; }); } catch (e) { return Promise.resolve(false); } })();
+    }
+    save.then(function (ok) {
+      lastRec = rec; lastSaved = ok;
+      return drawCard(rec);
+    }).then(function () {
+      mform.hidden = true; mDone.hidden = false; setStatus(); mDlMsg.textContent = '';
+      mDone.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }).catch(function () {}).then(function () { busy = false; mSub.disabled = false; mSub.textContent = M[L].submit; });
+  });
+  $('magain').addEventListener('click', function () {
+    mform.reset(); photoData = null; lastRec = null; mPrev.hidden = true; mPrev.removeAttribute('src'); $('mdrop').classList.remove('has'); mPick.textContent = M[L].pick;
+    Object.keys(errKeys).forEach(function (k) { setErr(k, null); });
+    mDone.hidden = true; mform.hidden = false; mform.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  $('mdl').addEventListener('click', function () {
+    if (!lastRec) return; mDlMsg.textContent = '';
+    mCard.toBlob(function (blob) {
+      cap('downloads').then(function (dl) {
+        if (!dl || !blob) { mDlMsg.textContent = M[L].dlFail; return; }
+        dl.save({ filename: lastRec.regNo + '.png', data: blob }).catch(function (e) { if (!e || e.code !== 'declined') mDlMsg.textContent = M[L].dlFail; });
+      });
+    }, 'image/png');
+  });
+
+  /* কর্মকর্তাদের তালিকা */
+  function renderAdmin() {
+    if (!isAdmin) return;
+    var m = M[L]; mList.textContent = '';
+    if (adminFailed) { mCount.textContent = ''; mList.textContent = m.adminErr; return; }
+    if (!adminDocs) { mList.textContent = m.loading; return; }
+    mCount.textContent = m.total + ': ' + bn(adminDocs.length);
+    if (!adminDocs.length) { mList.textContent = m.empty; return; }
+    adminDocs.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'arow';
+      var im = document.createElement('img'); im.width = 56; im.height = 70; im.alt = '';
+      if (typeof r.photo === 'string' && r.photo.indexOf('data:image/jpeg;base64,') === 0) im.src = r.photo;
+      var info = document.createElement('div'); info.className = 'ainfo';
+      var n = document.createElement('b'); n.textContent = r.name || '';
+      var l1 = document.createElement('span'); l1.textContent = (m[r.role] || '') + ' · ' + bn(r.mobile || '') + ' · ₹' + bn(r.amount || 0);
+      var l2 = document.createElement('span'); l2.textContent = (r.address || '') + (r.father ? ' · ' + r.father : '');
+      var l3 = document.createElement('small'); l3.textContent = (r.regNo || '') + ' · ' + fmtDate(r.createdAt || '');
+      info.appendChild(n); info.appendChild(l1); info.appendChild(l2); info.appendChild(l3);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'adel'; del.textContent = m.del;
+      var armed = null;
+      del.addEventListener('click', function () {
+        if (!armed) { del.textContent = M[L].sure; del.classList.add('arm'); armed = setTimeout(function () { armed = null; del.textContent = M[L].del; del.classList.remove('arm'); }, 3000); return; }
+        clearTimeout(armed); armed = null; del.disabled = true;
+        try { dbApi.doc('applications/' + r._id).delete().catch(function () { del.disabled = false; }); } catch (e) { del.disabled = false; }
+      });
+      row.appendChild(im); row.appendChild(info); row.appendChild(del); mList.appendChild(row);
+    });
+  }
+  $('mcsv').addEventListener('click', function () {
+    if (!adminDocs || !adminDocs.length) return;
+    var head = ['regNo', 'name', 'father', 'dob', 'gender', 'mobile', 'email', 'address', 'role', 'amount', 'createdAt'];
+    function q(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var rows = [head.map(q).join(',')];
+    adminDocs.forEach(function (r) { rows.push(head.map(function (k) { return q(r[k]); }).join(',')); });
+    cap('downloads').then(function (dl) { if (dl) dl.save({ filename: 'dcs-membership-applications.csv', data: '﻿' + rows.join('\r\n') }).catch(function () {}); });
+  });
+  Promise.all([cap('db'), cap('user')]).then(function (r) {
+    dbApi = r[0]; var u = r[1];
+    if (!u) return null;
+    return Promise.resolve(u.id()).then(function (id) { uid = id; return u.canEdit(); }).then(function (c) { isAdmin = !!c; }, function () {});
+  }).then(function () {
+    if (!dbApi || !isAdmin) return;
+    mAdmin.hidden = false; renderAdmin();
+    try {
+      dbApi.collection('applications').orderBy('createdAt', 'desc').limit(300).onSnapshot(function (s) {
+        adminFailed = false; adminDocs = s.docs.map(function (d) { var o = Object.assign({}, d.data()); o._id = d.id; return o; }); renderAdmin();
+      }, function () { adminFailed = true; renderAdmin(); });
+    } catch (e) { adminFailed = true; renderAdmin(); }
+  });
+
+  function memberApply() {
+    var m = M[L];
+    document.querySelectorAll('[data-m]').forEach(function (el) { var v = m[el.dataset.m]; if (v !== undefined) el.textContent = v; });
+    document.querySelectorAll('[data-mp]').forEach(function (el) { el.placeholder = m[el.dataset.mp]; });
+    if (photoData) mPick.textContent = m.change;
+    if (busy) mSub.textContent = m.sending;
+    Object.keys(errKeys).forEach(function (k) { var el = $('e-' + k); if (el) el.textContent = errKeys[k] ? m[errKeys[k]] : ''; });
+    renderAdmin();
+    if (lastRec && !mDone.hidden) { drawCard(lastRec); setStatus(); }
+  }
+
+  /* ভাষা প্রয়োগ */
+  var langBtns = document.querySelectorAll('.lang button');
+  function apply() {
+    var t = T[L];
+    document.documentElement.lang = L;
+    try { document.title = t.title; } catch (e) {}
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (nd) {
+      var p = nd.parentElement;
+      if (!p || p.closest('script,style,#tk,#balls,#score,#say,#bowl,figcaption,#lbcap,[data-to],[data-k],[data-m],.upcard,.udel,.err,#madmin,#mstatus,#mdlmsg,.lang')) return;
+      if (nd.__s === undefined) nd.__s = nd.nodeValue;
+      var srcText = nd.__s, key = srcText.trim(); if (!key) return;
+      var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(srcText), out;
+      if (L !== 'bn') {
+        out = S[L][key];
+        if (out === undefined && /^[০-৯]+$/.test(key)) out = key.replace(/[০-৯]/g, function (d) { return DIG[L][BNDIG.indexOf(d)]; });
+      }
+      nd.nodeValue = (out === undefined || L === 'bn') ? srcText : m[1] + out + m[3];
+    });
+    document.querySelectorAll('[data-k]').forEach(function (el) { el.innerHTML = t.k[el.dataset.k]; });
+    document.querySelectorAll('[data-to]').forEach(function (el) { el.textContent = bn(el.dataset.to); });
+    var unit = '', t2;
+    for (t2 = 0; t2 < 4; t2++) unit += '<span>' + t.club + '<b>✦</b></span><span>' + t.estd + '<b>✦</b></span><span>' + t.jub + '<b>✦</b></span>';
+    document.getElementById('tk').innerHTML = unit + unit;
+    document.querySelector('.orb img').alt = t.logo;
+    document.querySelectorAll('.social a.fb').forEach(function (a) { a.setAttribute('aria-label', t.fb); });
+    document.querySelectorAll('.social a.ig').forEach(function (a) { a.setAttribute('aria-label', t.ig); });
+    lb.setAttribute('aria-label', t.dialog);
+    document.getElementById('lbx').setAttribute('aria-label', t.close);
+    document.getElementById('lbp').setAttribute('aria-label', t.prev);
+    document.getElementById('lbn').setAttribute('aria-label', t.next);
+    applyUp();
+    renderGrid();
+    if (!lb.hidden) show(cur);
+    gameRender(); memberApply();
+    langBtns.forEach(function (bt) { bt.setAttribute('aria-pressed', bt.dataset.l === L ? 'true' : 'false'); });
+  }
+  langBtns.forEach(function (bt) {
+    bt.addEventListener('click', function () {
+      L = bt.dataset.l; try { localStorage.setItem('dcs-lang', L); } catch (e) {}
+      apply();
+    });
+  });
+  apply();
+
+  /* VFX canvas: ধুলো, আলোর কণা, ছুটে যাওয়া বল ও স্পার্ক */
+  var cv = document.getElementById('fx'), cx = cv.getContext('2d'), W, H, dpr, dust = [], sparks = [], ball = null, nextBall = 1200, last = performance.now();
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(W * H / 14000, 90)); dust = [];
+    var cols = ['255,138,61', '67,196,99', '77,141,255', '255,255,255'];
+    for (var i = 0; i < n; i++) dust.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, vy: -(Math.random() * .25 + .05), vx: (Math.random() - .5) * .15, a: Math.random() * .6 + .2, c: cols[i % 4], p: Math.random() * 6 });
+  }
+  function launch() {
+    var y0 = H * (.7 + Math.random() * .2), y2 = H * (.12 + Math.random() * .25);
+    ball = { t: 0, d: 2200, x0: -30, y0: y0, cx: W * .4, cy: H * .02, x2: W * (.7 + Math.random() * .25), y2: y2, tr: [] };
+  }
+  function q(a, b, c, t) { var u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
+  function burst(x, y) {
+    for (var i = 0; i < 46; i++) { var a = Math.random() * 6.283, s = Math.random() * 5 + 1.5; sparks.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, l: 1, c: ['255,160,80', '255,255,255', '90,160,255', '90,220,120'][i % 4] }); }
+  }
+  function frame(now) {
+    var dt = Math.min(now - last, 50); last = now;
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    dust.forEach(function (d) {
+      d.x += d.vx * dt / 16; d.y += d.vy * dt / 16; d.p += .02; if (d.y < -5) { d.y = H + 5; d.x = Math.random() * W; } if (d.x < -5) d.x = W + 5; if (d.x > W + 5) d.x = -5;
+      cx.beginPath(); cx.fillStyle = 'rgba(' + d.c + ',' + (d.a * (.6 + .4 * Math.sin(d.p))).toFixed(3) + ')'; cx.arc(d.x, d.y, d.r, 0, 6.283); cx.fill();
+    });
+    if (!ball) { nextBall -= dt; if (nextBall <= 0) launch(); }
+    else {
+      ball.t += dt / ball.d; var p = Math.min(ball.t, 1), e = p * p * (3 - 2 * p) * .35 + p * .65;
+      var x = q(ball.x0, ball.cx, ball.x2, e), y = q(ball.y0, ball.cy, ball.y2, e);
+      ball.tr.push({ x: x, y: y }); if (ball.tr.length > 34) ball.tr.shift();
+      for (var i = 1; i < ball.tr.length; i++) {
+        var k = i / ball.tr.length; cx.beginPath(); cx.moveTo(ball.tr[i - 1].x, ball.tr[i - 1].y); cx.lineTo(ball.tr[i].x, ball.tr[i].y);
+        cx.strokeStyle = 'rgba(255,' + Math.round(110 + 100 * k) + ',80,' + (k * .75).toFixed(3) + ')'; cx.lineWidth = 1 + k * 9; cx.lineCap = 'round'; cx.stroke();
+      }
+      var g = cx.createRadialGradient(x - 3, y - 3, 1, x, y, 26); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.25, 'rgba(255,90,70,.8)'); g.addColorStop(1, 'rgba(255,60,40,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 26, 0, 6.283); cx.fill();
+      cx.globalCompositeOperation = 'source-over';
+      var bg = cx.createRadialGradient(x - 3, y - 3, 1, x, y, 10); bg.addColorStop(0, '#ff8a7a'); bg.addColorStop(1, '#a8141e');
+      cx.fillStyle = bg; cx.beginPath(); cx.arc(x, y, 10, 0, 6.283); cx.fill();
+      cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(x, y, 7, -.9 + ball.t * 14, .9 + ball.t * 14); cx.stroke();
+      cx.globalCompositeOperation = 'lighter';
+      if (ball.t >= 1) { burst(x, y); ball = null; nextBall = 5000 + Math.random() * 3500; }
+    }
+    sparks = sparks.filter(function (s) { return s.l > 0; });
+    sparks.forEach(function (s) {
+      s.x += s.vx * dt / 16; s.y += s.vy * dt / 16; s.vy += .12 * dt / 16; s.vx *= .985; s.l -= .016 * dt / 16;
+      cx.beginPath(); cx.fillStyle = 'rgba(' + s.c + ',' + Math.max(s.l, 0).toFixed(3) + ')'; cx.arc(s.x, s.y, 2.2 * s.l + .4, 0, 6.283); cx.fill();
+    });
+    cx.globalCompositeOperation = 'source-over';
+    if (!document.hidden) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size);
+  if (!reduce) {
+    requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); } });
+  }
+})();
+</script>
