@@ -59,48 +59,7 @@ nav .langbar { justify-content: flex-end; padding-bottom: .45rem; }
 .lang button:hover { color: var(--fg); }
 .lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(110deg, var(--saffron), #ff5e62); box-shadow: 0 4px 16px rgba(255,110,60,.45); }
 
-/* সদস্যপদ */
-.mwrap { padding: clamp(1.2rem, 4vw, 2.2rem); max-width: 860px; margin-inline: auto; }
-.mgrid { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
-.mdrop { display: grid; gap: .7rem; justify-items: center; text-align: center; padding: 1rem; border: 2px dashed var(--glass-b); border-radius: 16px; background: rgba(255,255,255,.03); }
-.mdrop.has { border-style: solid; border-color: var(--saffron); }
-.mdrop img { width: 100%; max-width: 180px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 2px solid var(--glass-b); }
-.mdrop small { color: var(--muted); font-size: .85rem; line-height: 1.5; }
-.mfields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; min-width: 0; }
-.fld { display: grid; gap: .3rem; min-width: 0; align-content: start; }
-.fld.full { grid-column: 1 / -1; }
-.fld label, .lbl { font-weight: 600; font-size: .95rem; }
-.fld input, .fld select, .fld textarea { width: 100%; min-width: 0; font: inherit; color: var(--fg); background: rgba(255,255,255,.07); border: 1px solid var(--glass-b); border-radius: 12px; padding: .65rem .85rem; }
-.fld textarea { resize: vertical; min-height: 5.2rem; }
-.fld select option { background: #131c38; color: #eef3ff; }
-.fld input::placeholder, .fld textarea::placeholder { color: var(--muted); opacity: .75; }
-.fld input:focus-visible, .fld select:focus-visible, .fld textarea:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; border-color: transparent; }
-.fld [aria-invalid="true"] { border-color: #ff6b6b; }
-.err { color: #ff8f8f; font-size: .88rem; min-height: 0; }
-.err:empty { display: none; }
-.chk { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; color: var(--muted); }
-.chk input { width: 20px; height: 20px; margin-top: .25rem; accent-color: var(--saffron); flex: none; }
-.mact { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-top: .4rem; }
 .btn:disabled { opacity: .6; cursor: progress; transform: none; }
-.say.ok { color: var(--green); }
-.say.warn { color: var(--saffron); }
-.cardwrap { margin-block: 1rem; }
-#mcard { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.5); border: 1px solid var(--glass-b); display: block; }
-.mdone h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 .3rem; }
-.admin { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--glass-b); }
-.admin h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 .3rem; }
-.ahead { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
-.arow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: .9rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--glass-b); }
-.arow img { width: 56px; height: 70px; object-fit: cover; border-radius: 8px; background: rgba(255,255,255,.08); }
-.ainfo { display: grid; min-width: 0; font-size: .92rem; line-height: 1.5; }
-.ainfo span, .ainfo small { color: var(--muted); overflow-wrap: anywhere; }
-.adel { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 99px; border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); cursor: pointer; }
-.adel.arm { background: #c62f3b; border-color: #c62f3b; }
-@media (max-width: 700px) { .mgrid { grid-template-columns: minmax(0, 1fr); } .mfields { grid-template-columns: minmax(0, 1fr); } }
-
-.amtrow { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .2rem; }
-.amtbtn { font: inherit; font-weight: 600; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--glass-b); background: var(--glass); color: var(--fg); cursor: pointer; }
-.amtbtn:hover { border-color: var(--saffron); }
 /* ছবি যোগ করার ফর্ম */
 .upcard { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.4rem; align-items: start; padding: clamp(1.1rem, 3vw, 1.6rem); margin-bottom: 1.6rem; }
 .updrop { position: relative; display: grid; place-items: center; text-align: center; min-height: 190px; padding: 1rem; border: 2px dashed var(--glass-b); border-radius: 16px; background: rgba(255,255,255,.03); cursor: pointer; }
@@ -292,7 +251,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       <li><a href="#cricket">ক্রিকেট</a></li>
       <li><a href="#play">খেলুন</a></li>
       <li><a href="#gallery">গ্যালারি</a></li>
-      <li><a href="#join" data-m="navm">সদস্যপদ</a></li>
     </ul>
     <div class="social"></div>
   </div>
@@ -308,7 +266,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       <div class="btns">
         <a class="btn hot" href="#gallery">ফটো গ্যালারি দেখুন</a>
         <a class="btn" href="#play">এক ওভার খেলুন</a>
-        <a class="btn" href="#join" data-m="join">সদস্য হোন</a>
       </div>
       <div class="social"></div>
     </div>
@@ -367,52 +324,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     </div>
   </section>
 
-  <section id="join">
-    <div class="wrap">
-      <h2 class="rv" data-m="join">সদস্য হোন</h2>
-      <p class="sub rv" data-m="sub">আমাদের পরিবারের অংশ হতে নিচের ফর্মটি পূরণ করুন এবং একটি ছবি যোগ করুন।</p>
-      <div class="glow mwrap rv">
-        <form id="mform" novalidate>
-          <div class="mgrid">
-            <div class="fld">
-              <span class="lbl" data-m="photo">আপনার ছবি</span>
-              <div class="mdrop" id="mdrop">
-                <img id="mprev" alt="" hidden>
-                <button type="button" class="btn" id="m-photo" data-m="pick">ছবি বাছাই করুন</button>
-                <small data-m="photoHint">ছবির ফাইল (JPG, PNG)। ছবিটি নিজে থেকেই ছোট করা হবে।</small>
-                <input type="file" id="mphoto" accept="image/*" hidden>
-              </div>
-              <span class="err" id="e-photo" role="alert"></span>
-            </div>
-            <div class="mfields">
-              <div class="fld full"><label for="m-name" data-m="name">পুরো নাম</label><input id="m-name" type="text" autocomplete="name" maxlength="80" data-mp="phName" placeholder="যেমন: অমিত দাস"><span class="err" id="e-name" role="alert"></span></div>
-              <div class="fld full"><label for="m-father" data-m="father">পিতা বা অভিভাবকের নাম</label><input id="m-father" type="text" maxlength="80"><span class="err" id="e-father" role="alert"></span></div>
-              <div class="fld"><label for="m-dob" data-m="dob">জন্মতারিখ</label><input id="m-dob" type="date" min="1900-01-01" autocomplete="bday"><span class="err" id="e-dob" role="alert"></span></div>
-              <div class="fld"><label for="m-gender" data-m="gender">লিঙ্গ</label><select id="m-gender"><option value="" data-m="choose">বেছে নিন</option><option value="male" data-m="male">পুরুষ</option><option value="female" data-m="female">মহিলা</option><option value="other" data-m="other">অন্যান্য</option></select><span class="err" id="e-gender" role="alert"></span></div>
-              <div class="fld"><label for="m-mobile" data-m="mobile">মোবাইল নম্বর</label><input id="m-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-mp="phMobile" placeholder="১০ সংখ্যার নম্বর"><span class="err" id="e-mobile" role="alert"></span></div>
-              <div class="fld"><label for="m-email" data-m="email">ইমেইল (ঐচ্ছিক)</label><input id="m-email" type="email" autocomplete="email" maxlength="100" data-mp="phEmail" placeholder="name@example.com"><span class="err" id="e-email" role="alert"></span></div>
-              <div class="fld full"><label for="m-address" data-m="address">ঠিকানা</label><textarea id="m-address" maxlength="240" autocomplete="street-address" data-mp="phAddr" placeholder="গ্রাম, ডাকঘর, জেলা"></textarea><span class="err" id="e-address" role="alert"></span></div>
-              <div class="fld full"><label for="m-role" data-m="role">খেলার ভূমিকা</label><select id="m-role"><option value="" data-m="choose">বেছে নিন</option><option value="r1" data-m="r1">ব্যাটার</option><option value="r2" data-m="r2">বোলার</option><option value="r3" data-m="r3">অলরাউন্ডার</option><option value="r4" data-m="r4">উইকেটকিপার</option><option value="r5" data-m="r5">সমর্থক সদস্য</option></select><span class="err" id="e-role" role="alert"></span></div>
-              <div class="fld full"><span class="lbl" data-m="amount">ছোট অনুদান (₹)</span><div class="amtrow"><button type="button" class="amtbtn" data-amt="51">₹51</button><button type="button" class="amtbtn" data-amt="101">₹101</button><button type="button" class="amtbtn" data-amt="201">₹201</button></div><input id="m-amount" type="number" min="1" max="100000" step="1" inputmode="numeric" value="51"><span class="err" id="e-amount" role="alert"></span></div>
-              <div class="fld full"><label class="chk" for="m-decl"><input id="m-decl" type="checkbox"><span data-m="decl">আমি নিশ্চিত করছি যে উপরের তথ্য সঠিক এবং আমি সংসদের নিয়ম মেনে চলব।</span></label><span class="err" id="e-decl" role="alert"></span></div>
-            </div>
-          </div>
-          <div class="mact"><button class="btn hot" type="submit" id="msubmit" data-m="submit">আবেদন জমা দিন</button></div>
-        </form>
-        <div class="mdone" id="mdone" hidden>
-          <h3 data-m="doneTitle">আবেদন প্রস্তুত!</h3>
-          <p class="say" id="mstatus" aria-live="polite"></p>
-          <div class="cardwrap"><canvas id="mcard" role="img" aria-label=""></canvas></div>
-          <div class="mact"><button class="btn hot" type="button" id="mdl" data-m="dl">কার্ড ডাউনলোড করুন</button><button class="btn" type="button" id="magain" data-m="again">নতুন আবেদন</button></div>
-          <p class="say warn" id="mdlmsg" aria-live="polite"></p>
-        </div>
-        <div class="admin" id="madmin" hidden>
-          <div class="ahead"><div><h3 data-m="adminTitle">আবেদনের তালিকা (শুধু কর্মকর্তারা দেখতে পান)</h3><span class="sub" id="mcount" style="margin:0"></span></div><button class="btn" type="button" id="mcsv" data-m="csv">CSV ডাউনলোড</button></div>
-          <div id="mlist"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="gallery">
     <div class="wrap">
@@ -795,261 +706,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     slotFill(ballsEl.children[hist.length], o); hist.push(o); gameText();
   });
 
-  /* সদস্যপদ আবেদন */
-  var M = {
-    bn: {
-      navm: 'সদস্যপদ', join: 'সদস্য হোন', sub: 'আমাদের পরিবারের অংশ হতে নিচের ফর্মটি পূরণ করুন এবং একটি ছবি যোগ করুন।',
-      photo: 'আপনার ছবি', pick: 'ছবি বাছাই করুন', change: 'ছবি বদলান', photoHint: 'ছবির ফাইল (JPG, PNG)। ছবিটি নিজে থেকেই ছোট করা হবে।',
-      name: 'পুরো নাম', father: 'পিতা বা অভিভাবকের নাম', dob: 'জন্মতারিখ', gender: 'লিঙ্গ', choose: 'বেছে নিন', male: 'পুরুষ', female: 'মহিলা', other: 'অন্যান্য',
-      mobile: 'মোবাইল নম্বর', email: 'ইমেইল (ঐচ্ছিক)', address: 'ঠিকানা', role: 'খেলার ভূমিকা',
-      r1: 'ব্যাটার', r2: 'বোলার', r3: 'অলরাউন্ডার', r4: 'উইকেটকিপার', r5: 'সমর্থক সদস্য',
-      decl: 'আমি নিশ্চিত করছি যে উপরের তথ্য সঠিক এবং আমি সংসদের নিয়ম মেনে চলব।', submit: 'আবেদন জমা দিন', sending: 'জমা হচ্ছে…',
-      phName: 'যেমন: অমিত দাস', phMobile: '১০ সংখ্যার নম্বর', phAddr: 'গ্রাম, ডাকঘর, জেলা', phEmail: 'name@example.com',
-      ePhoto: 'একটি ছবি যোগ করুন', ePhotoType: 'শুধু ছবির ফাইল বাছাই করুন', ePhotoRead: 'ছবিটি পড়া যায়নি, অন্য ছবি দিন', eName: 'পুরো নাম লিখুন', eFather: 'পিতা বা অভিভাবকের নাম লিখুন',
-      eDob: 'সঠিক জন্মতারিখ দিন', eGender: 'লিঙ্গ বেছে নিন', eMobile: '১০ সংখ্যার সঠিক মোবাইল নম্বর দিন', eEmail: 'সঠিক ইমেইল দিন', eAddr: 'ঠিকানা লিখুন', eRole: 'খেলার ভূমিকা বেছে নিন', eDecl: 'নিশ্চিত করতে টিক দিন', amount: 'ছোট অনুদান (₹)', eAmount: 'অনুদানের পরিমাণ লিখুন (১ থেকে ১,০০,০০০)',
-      doneTitle: 'আবেদন প্রস্তুত!', regNo: 'আবেদন নম্বর', applied: 'আবেদনের তারিখ', cardTitle: 'সদস্যপদ আবেদন',
-      saved: 'আপনার আবেদন সংসদের তালিকায় জমা হয়েছে। কার্ডটি সংরক্ষণ করে রাখুন।',
-      notSaved: 'আবেদন সরাসরি জমা নেওয়া যায়নি। কার্ডটি ডাউনলোড করে সংসদের কর্মকর্তাদের কাছে পাঠান।',
-      dl: 'কার্ড ডাউনলোড করুন', again: 'নতুন আবেদন', dlFail: 'এখানে ডাউনলোড করা গেল না। কার্ডের স্ক্রিনশট নিয়ে রাখুন।',
-      adminTitle: 'আবেদনের তালিকা (শুধু কর্মকর্তারা দেখতে পান)', total: 'মোট', csv: 'CSV ডাউনলোড', del: 'মুছুন', sure: 'নিশ্চিত?', empty: 'এখনও কোনো আবেদন আসেনি।', loading: 'লোড হচ্ছে…', adminErr: 'তালিকা আনা যায়নি।'
-    },
-    en: {
-      navm: 'Membership', join: 'Become a Member', sub: 'Fill in the form below and add a photo to become part of our family.',
-      photo: 'Your photo', pick: 'Choose photo', change: 'Change photo', photoHint: 'An image file (JPG, PNG). It is resized automatically.',
-      name: 'Full name', father: "Father's or guardian's name", dob: 'Date of birth', gender: 'Gender', choose: 'Select', male: 'Male', female: 'Female', other: 'Other',
-      mobile: 'Mobile number', email: 'Email (optional)', address: 'Address', role: 'Playing role',
-      r1: 'Batter', r2: 'Bowler', r3: 'All-rounder', r4: 'Wicketkeeper', r5: 'Supporter member',
-      decl: 'I confirm that the details above are correct and I will follow the rules of the Sansad.', submit: 'Submit application', sending: 'Submitting…',
-      phName: 'e.g. Amit Das', phMobile: '10-digit number', phAddr: 'Village, post office, district', phEmail: 'name@example.com',
-      ePhoto: 'Add a photo', ePhotoType: 'Choose an image file', ePhotoRead: 'That photo could not be read. Try another.', eName: 'Enter your full name', eFather: "Enter your father's or guardian's name",
-      eDob: 'Enter a valid date of birth', eGender: 'Choose your gender', eMobile: 'Enter a valid 10-digit mobile number', eEmail: 'Enter a valid email', eAddr: 'Enter your address', eRole: 'Choose your playing role', eDecl: 'Tick to confirm', amount: 'Small contribution (₹)', eAmount: 'Enter an amount from 1 to 1,00,000',
-      doneTitle: 'Application ready!', regNo: 'Application no.', applied: 'Applied on', cardTitle: 'Membership Application',
-      saved: 'Your application has been added to the Sansad list. Keep the card safe.',
-      notSaved: 'The application could not be submitted directly from this page. Download the card and send it to the Sansad officials.',
-      dl: 'Download card', again: 'New application', dlFail: 'Download is not available here. Please take a screenshot of the card.',
-      adminTitle: 'Applications (visible to officials only)', total: 'Total', csv: 'Download CSV', del: 'Delete', sure: 'Sure?', empty: 'No applications yet.', loading: 'Loading…', adminErr: 'Could not load the list.'
-    },
-    hi: {
-      navm: 'सदस्यता', join: 'सदस्य बनें', sub: 'हमारे परिवार का हिस्सा बनने के लिए नीचे का फ़ॉर्म भरें और एक फ़ोटो जोड़ें।',
-      photo: 'आपकी फ़ोटो', pick: 'फ़ोटो चुनें', change: 'फ़ोटो बदलें', photoHint: 'तस्वीर की फ़ाइल (JPG, PNG)। फ़ोटो अपने आप छोटी कर दी जाएगी।',
-      name: 'पूरा नाम', father: 'पिता या अभिभावक का नाम', dob: 'जन्मतिथि', gender: 'लिंग', choose: 'चुनें', male: 'पुरुष', female: 'महिला', other: 'अन्य',
-      mobile: 'मोबाइल नंबर', email: 'ईमेल (वैकल्पिक)', address: 'पता', role: 'खेल की भूमिका',
-      r1: 'बल्लेबाज़', r2: 'गेंदबाज़', r3: 'ऑलराउंडर', r4: 'विकेटकीपर', r5: 'समर्थक सदस्य',
-      decl: 'मैं पुष्टि करता/करती हूँ कि ऊपर की जानकारी सही है और मैं संसद के नियमों का पालन करूँगा/करूँगी।', submit: 'आवेदन जमा करें', sending: 'जमा हो रहा है…',
-      phName: 'जैसे: अमित दास', phMobile: '10 अंकों का नंबर', phAddr: 'गाँव, डाकघर, ज़िला', phEmail: 'name@example.com',
-      ePhoto: 'एक फ़ोटो जोड़ें', ePhotoType: 'कोई तस्वीर चुनें', ePhotoRead: 'यह फ़ोटो पढ़ी नहीं जा सकी। दूसरी चुनें।', eName: 'पूरा नाम लिखें', eFather: 'पिता या अभिभावक का नाम लिखें',
-      eDob: 'सही जन्मतिथि दें', eGender: 'लिंग चुनें', eMobile: '10 अंकों का सही मोबाइल नंबर दें', eEmail: 'सही ईमेल दें', eAddr: 'पता लिखें', eRole: 'खेल की भूमिका चुनें', eDecl: 'पुष्टि के लिए टिक करें', amount: 'छोटा योगदान (₹)', eAmount: 'राशि 1 से 1,00,000 के बीच लिखें',
-      doneTitle: 'आवेदन तैयार!', regNo: 'आवेदन संख्या', applied: 'आवेदन की तारीख़', cardTitle: 'सदस्यता आवेदन',
-      saved: 'आपका आवेदन संसद की सूची में जमा हो गया है। कार्ड संभालकर रखें।',
-      notSaved: 'आवेदन सीधे इस पेज से जमा नहीं हो सका। कार्ड डाउनलोड करके संसद के पदाधिकारियों को भेजें।',
-      dl: 'कार्ड डाउनलोड करें', again: 'नया आवेदन', dlFail: 'यहाँ डाउनलोड नहीं हो सका। कार्ड का स्क्रीनशॉट ले लें।',
-      adminTitle: 'आवेदनों की सूची (केवल पदाधिकारियों को दिखती है)', total: 'कुल', csv: 'CSV डाउनलोड', del: 'हटाएँ', sure: 'पक्का?', empty: 'अभी कोई आवेदन नहीं आया।', loading: 'लोड हो रहा है…', adminErr: 'सूची नहीं मिल सकी।'
-    }
-  };
-  var LOC = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
-  var mform = document.getElementById('mform'), mDone = document.getElementById('mdone'), mCard = document.getElementById('mcard'), mStatus = document.getElementById('mstatus'), mDlMsg = document.getElementById('mdlmsg');
-  var mFile = document.getElementById('mphoto'), mPrev = document.getElementById('mprev'), mPick = document.getElementById('m-photo'), mSub = document.getElementById('msubmit');
-  var mAdmin = document.getElementById('madmin'), mList = document.getElementById('mlist'), mCount = document.getElementById('mcount');
-  var photoData = null, lastRec = null, lastSaved = false, dbApi = null, uid = null, isAdmin = false, adminDocs = null, adminFailed = false, errKeys = {}, busy = false;
   function cap(n) { try { return (window.claude && window.claude.use) ? window.claude.use(n).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
-  function $(id) { return document.getElementById(id); }
-  function fmtDate(s) { try { var d = new Date(String(s).length === 10 ? s + 'T00:00:00' : s); return d.toLocaleDateString(LOC[L], { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return s; } }
-  $('m-dob').max = new Date().toISOString().slice(0, 10);
-
-  function setErr(id, key) {
-    errKeys[id] = key || null;
-    var el = $('e-' + id), inp = $('m-' + id);
-    if (el) el.textContent = key ? M[L][key] : '';
-    if (inp) inp.setAttribute('aria-invalid', key ? 'true' : 'false');
-  }
-
-  /* ছবি বাছাই ও ছোট করা */
-  function loadBitmap(f) {
-    if (window.createImageBitmap) { return createImageBitmap(f, { imageOrientation: 'from-image' }).catch(function () { return viaImg(f); }); }
-    return viaImg(f);
-  }
-  function viaImg(f) {
-    return new Promise(function (res, rej) {
-      var u = URL.createObjectURL(f), im = new Image();
-      im.onload = function () { URL.revokeObjectURL(u); res(im); };
-      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('img')); };
-      im.src = u;
-    });
-  }
-  mPick.addEventListener('click', function () { mFile.click(); });
-  mFile.addEventListener('change', function () {
-    var f = mFile.files && mFile.files[0]; if (!f) return;
-    if (!/^image\//.test(f.type)) { setErr('photo', 'ePhotoType'); return; }
-    loadBitmap(f).then(function (bm) {
-      var w = bm.width, h = bm.height, tw = 400, th = 500, sc = Math.max(tw / w, th / h), sw = tw / sc, sh = th / sc;
-      var c = document.createElement('canvas'); c.width = tw; c.height = th;
-      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, tw, th);
-      x.drawImage(bm, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, tw, th);
-      photoData = c.toDataURL('image/jpeg', 0.82);
-      mPrev.src = photoData; mPrev.hidden = false; $('mdrop').classList.add('has');
-      mPick.textContent = M[L].change; setErr('photo', null);
-    }).catch(function () { setErr('photo', 'ePhotoRead'); });
-  });
-
-  /* যাচাই */
-  function cleanMobile(s) { var d = String(s).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; }
-  function validate() {
-    var v = { amount: parseInt($('m-amount').value, 10), name: $('m-name').value.trim(), father: $('m-father').value.trim(), dob: $('m-dob').value, gender: $('m-gender').value, mobile: cleanMobile($('m-mobile').value), email: $('m-email').value.trim(), address: $('m-address').value.trim(), role: $('m-role').value, decl: $('m-decl').checked };
-    var first = null;
-    function chk(id, ok, key) { setErr(id, ok ? null : key); if (!ok && !first) first = id; }
-    chk('photo', !!photoData, 'ePhoto'); chk('name', v.name.length >= 2, 'eName'); chk('father', v.father.length >= 2, 'eFather');
-    chk('dob', !!v.dob && v.dob <= new Date().toISOString().slice(0, 10) && v.dob >= '1900-01-01', 'eDob');
-    chk('amount', v.amount >= 1 && v.amount <= 100000, 'eAmount'); chk('gender', !!v.gender, 'eGender'); chk('mobile', /^[6-9]\d{9}$/.test(v.mobile), 'eMobile');
-    chk('email', !v.email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email), 'eEmail'); chk('address', v.address.length >= 5, 'eAddr'); chk('role', !!v.role, 'eRole'); chk('decl', v.decl, 'eDecl');
-    if (first) { var el = $('m-' + first); if (el) el.focus(); return null; }
-    return v;
-  }
-  ['name', 'father', 'dob', 'gender', 'mobile', 'email', 'address', 'role', 'decl', 'amount'].forEach(function (id) {
-    var el = $('m-' + id); el.addEventListener('input', function () { if (errKeys[id]) setErr(id, null); }); el.addEventListener('change', function () { if (errKeys[id]) setErr(id, null); });
-  });
-
-  document.querySelectorAll('.amtbtn').forEach(function (b) {
-    b.addEventListener('click', function () { $('m-amount').value = b.dataset.amt; setErr('amount', null); });
-  });
-  /* কার্ড আঁকা (PNG হিসেবে ডাউনলোডও হয়) */
-  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
-  function fit(x, s, maxW) { s = String(s); if (x.measureText(s).width <= maxW) return s; while (s.length > 1 && x.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; }
-  function loadImg(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
-  function drawCard(rec) {
-    var t = T[L], m = M[L];
-    var fonts = []; try { fonts = [document.fonts.load('600 28px "Hind Siliguri"'), document.fonts.load('800 38px "Baloo Da 2"'), document.fonts.load('600 28px "Hind"'), document.fonts.load('800 38px "Baloo 2"')]; } catch (e) {}
-    return Promise.all(fonts.concat([loadImg('img/logo.png'), loadImg(rec.photo)])).then(function (r) {
-      var logo = r[r.length - 2], ph = r[r.length - 1];
-      var fb = L === 'bn' ? '"Hind Siliguri","Hind"' : '"Hind","Hind Siliguri"', fd = L === 'bn' ? '"Baloo Da 2","Baloo 2"' : '"Baloo 2","Baloo Da 2"';
-      var W = 1000, H = 620; mCard.width = W; mCard.height = H;
-      var x = mCard.getContext('2d');
-      var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0a1332'); g.addColorStop(1, '#14307f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      var b1 = x.createRadialGradient(900, 60, 10, 900, 60, 380); b1.addColorStop(0, 'rgba(255,138,61,.35)'); b1.addColorStop(1, 'rgba(255,138,61,0)'); x.fillStyle = b1; x.fillRect(0, 0, W, H);
-      var b2 = x.createRadialGradient(60, 600, 10, 60, 600, 380); b2.addColorStop(0, 'rgba(67,196,99,.3)'); b2.addColorStop(1, 'rgba(67,196,99,0)'); x.fillStyle = b2; x.fillRect(0, 0, W, H);
-      x.fillStyle = '#ff8a3d'; x.fillRect(0, 0, W / 3, 12); x.fillStyle = '#ffffff'; x.fillRect(W / 3, 0, W / 3, 12); x.fillStyle = '#43c463'; x.fillRect(2 * W / 3, 0, W / 3, 12);
-      if (logo) { x.save(); x.beginPath(); x.arc(95, 100, 55, 0, 6.2832); x.clip(); x.drawImage(logo, 40, 45, 110, 110); x.restore(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.beginPath(); x.arc(95, 100, 56, 0, 6.2832); x.stroke(); }
-      x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '800 40px ' + fd + ',sans-serif'; x.fillText(fit(x, t.club, 720), 175, 92);
-      x.fillStyle = '#ff8a3d'; x.font = '600 26px ' + fb + ',sans-serif'; x.fillText(m.cardTitle + '  ·  ' + t.estd, 175, 132);
-      if (ph) { x.save(); rr(x, 700, 185, 260, 325, 18); x.clip(); x.drawImage(ph, 700, 185, 260, 325); x.restore(); x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 4; rr(x, 700, 185, 260, 325, 18); x.stroke(); }
-      function field(label, val, cx, cy, w) {
-        x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(label, cx, cy);
-        x.fillStyle = '#fff'; x.font = '600 28px ' + fb + ',sans-serif'; x.fillText(fit(x, val, w), cx, cy + 36);
-      }
-      var gl = rec.gender === 'male' ? m.male : (rec.gender === 'female' ? m.female : m.other);
-      field(m.name, rec.name, 40, 205, 300); field(m.father, rec.father, 370, 205, 300);
-      field(m.dob, fmtDate(rec.dob), 40, 285, 300); field(m.mobile, bn(rec.mobile), 370, 285, 300);
-      field(m.role, m[rec.role] || '', 40, 365, 300); field(m.gender, gl, 370, 365, 300);
-      x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.address, 40, 445);
-      x.fillStyle = '#fff'; x.font = '600 26px ' + fb + ',sans-serif';
-      var words = String(rec.address).split(/\s+/), line = '', ly = 480, lines = 0;
-      for (var i = 0; i < words.length; i++) {
-        var test = line ? line + ' ' + words[i] : words[i];
-        if (x.measureText(test).width > 620 && line) { x.fillText(line, 40, ly); line = words[i]; ly += 34; lines++; if (lines >= 2) { break; } } else line = test;
-      }
-      if (lines < 2) x.fillText(fit(x, line, 620), 40, ly); else x.fillText(fit(x, line + ' …', 620), 40, ly);
-      x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(40, 560); x.lineTo(960, 560); x.stroke();
-      x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.regNo, 40, 595);
-      x.fillStyle = '#fff'; x.font = '700 26px ' + fb + ',sans-serif'; x.fillText(rec.regNo, 215, 595);
-      x.textAlign = 'right'; x.fillStyle = '#9fb0d8'; x.font = '500 20px ' + fb + ',sans-serif'; x.fillText(m.applied + ': ' + fmtDate(rec.createdAt), 960, 595); x.textAlign = 'left';
-      mCard.setAttribute('aria-label', m.cardTitle + ': ' + rec.name + ', ' + rec.regNo);
-    });
-  }
-  function setStatus() { if (!lastRec) return; mStatus.textContent = lastSaved ? M[L].saved : M[L].notSaved; mStatus.className = 'say ' + (lastSaved ? 'ok' : 'warn'); }
-
-  /* জমা দেওয়া */
-  mform.addEventListener('submit', function (ev) {
-    ev.preventDefault(); if (busy) return;
-    var v = validate(); if (!v) return;
-    busy = true; mSub.disabled = true; mSub.textContent = M[L].sending;
-    var rec = { regNo: 'DCS-' + new Date().getFullYear() + '-' + Date.now().toString(36).slice(-5).toUpperCase(), amount: v.amount, name: v.name, father: v.father, dob: v.dob, gender: v.gender, mobile: v.mobile, email: v.email, address: v.address, role: v.role, photo: photoData, lang: L, createdAt: new Date().toISOString() };
-    var save = Promise.resolve(false);
-    if (dbApi && uid) {
-      save = (function () { try { return dbApi.doc('applications/' + (isAdmin ? rec.regNo : uid)).set(rec).then(function () { return true; }, function () { return false; }); } catch (e) { return Promise.resolve(false); } })();
-    }
-    save.then(function (ok) {
-      lastRec = rec; lastSaved = ok;
-      return drawCard(rec);
-    }).then(function () {
-      mform.hidden = true; mDone.hidden = false; setStatus(); mDlMsg.textContent = '';
-      mDone.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    }).catch(function () {}).then(function () { busy = false; mSub.disabled = false; mSub.textContent = M[L].submit; });
-  });
-  $('magain').addEventListener('click', function () {
-    mform.reset(); photoData = null; lastRec = null; mPrev.hidden = true; mPrev.removeAttribute('src'); $('mdrop').classList.remove('has'); mPick.textContent = M[L].pick;
-    Object.keys(errKeys).forEach(function (k) { setErr(k, null); });
-    mDone.hidden = true; mform.hidden = false; mform.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  });
-  $('mdl').addEventListener('click', function () {
-    if (!lastRec) return; mDlMsg.textContent = '';
-    mCard.toBlob(function (blob) {
-      cap('downloads').then(function (dl) {
-        if (!dl || !blob) { mDlMsg.textContent = M[L].dlFail; return; }
-        dl.save({ filename: lastRec.regNo + '.png', data: blob }).catch(function (e) { if (!e || e.code !== 'declined') mDlMsg.textContent = M[L].dlFail; });
-      });
-    }, 'image/png');
-  });
-
-  /* কর্মকর্তাদের তালিকা */
-  function renderAdmin() {
-    if (!isAdmin) return;
-    var m = M[L]; mList.textContent = '';
-    if (adminFailed) { mCount.textContent = ''; mList.textContent = m.adminErr; return; }
-    if (!adminDocs) { mList.textContent = m.loading; return; }
-    mCount.textContent = m.total + ': ' + bn(adminDocs.length);
-    if (!adminDocs.length) { mList.textContent = m.empty; return; }
-    adminDocs.forEach(function (r) {
-      var row = document.createElement('div'); row.className = 'arow';
-      var im = document.createElement('img'); im.width = 56; im.height = 70; im.alt = '';
-      if (typeof r.photo === 'string' && r.photo.indexOf('data:image/jpeg;base64,') === 0) im.src = r.photo;
-      var info = document.createElement('div'); info.className = 'ainfo';
-      var n = document.createElement('b'); n.textContent = r.name || '';
-      var l1 = document.createElement('span'); l1.textContent = (m[r.role] || '') + ' · ' + bn(r.mobile || '') + ' · ₹' + bn(r.amount || 0);
-      var l2 = document.createElement('span'); l2.textContent = (r.address || '') + (r.father ? ' · ' + r.father : '');
-      var l3 = document.createElement('small'); l3.textContent = (r.regNo || '') + ' · ' + fmtDate(r.createdAt || '');
-      info.appendChild(n); info.appendChild(l1); info.appendChild(l2); info.appendChild(l3);
-      var del = document.createElement('button'); del.type = 'button'; del.className = 'adel'; del.textContent = m.del;
-      var armed = null;
-      del.addEventListener('click', function () {
-        if (!armed) { del.textContent = M[L].sure; del.classList.add('arm'); armed = setTimeout(function () { armed = null; del.textContent = M[L].del; del.classList.remove('arm'); }, 3000); return; }
-        clearTimeout(armed); armed = null; del.disabled = true;
-        try { dbApi.doc('applications/' + r._id).delete().catch(function () { del.disabled = false; }); } catch (e) { del.disabled = false; }
-      });
-      row.appendChild(im); row.appendChild(info); row.appendChild(del); mList.appendChild(row);
-    });
-  }
-  $('mcsv').addEventListener('click', function () {
-    if (!adminDocs || !adminDocs.length) return;
-    var head = ['regNo', 'name', 'father', 'dob', 'gender', 'mobile', 'email', 'address', 'role', 'amount', 'createdAt'];
-    function q(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-    var rows = [head.map(q).join(',')];
-    adminDocs.forEach(function (r) { rows.push(head.map(function (k) { return q(r[k]); }).join(',')); });
-    cap('downloads').then(function (dl) { if (dl) dl.save({ filename: 'dcs-membership-applications.csv', data: '﻿' + rows.join('\r\n') }).catch(function () {}); });
-  });
-  Promise.all([cap('db'), cap('user')]).then(function (r) {
-    dbApi = r[0]; var u = r[1];
-    if (!u) return null;
-    return Promise.resolve(u.id()).then(function (id) { uid = id; return u.canEdit(); }).then(function (c) { isAdmin = !!c; }, function () {});
-  }).then(function () {
-    if (!dbApi || !isAdmin) return;
-    mAdmin.hidden = false; renderAdmin();
-    try {
-      dbApi.collection('applications').orderBy('createdAt', 'desc').limit(300).onSnapshot(function (s) {
-        adminFailed = false; adminDocs = s.docs.map(function (d) { var o = Object.assign({}, d.data()); o._id = d.id; return o; }); renderAdmin();
-      }, function () { adminFailed = true; renderAdmin(); });
-    } catch (e) { adminFailed = true; renderAdmin(); }
-  });
-
-  function memberApply() {
-    var m = M[L];
-    document.querySelectorAll('[data-m]').forEach(function (el) { var v = m[el.dataset.m]; if (v !== undefined) el.textContent = v; });
-    document.querySelectorAll('[data-mp]').forEach(function (el) { el.placeholder = m[el.dataset.mp]; });
-    if (photoData) mPick.textContent = m.change;
-    if (busy) mSub.textContent = m.sending;
-    Object.keys(errKeys).forEach(function (k) { var el = $('e-' + k); if (el) el.textContent = errKeys[k] ? m[errKeys[k]] : ''; });
-    renderAdmin();
-    if (lastRec && !mDone.hidden) { drawCard(lastRec); setStatus(); }
-  }
-
   /* ভাষা প্রয়োগ */
   var langBtns = document.querySelectorAll('.lang button');
   function apply() {
@@ -1085,7 +742,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     applyUp();
     renderGrid();
     if (!lb.hidden) show(cur);
-    gameRender(); memberApply();
+    gameRender();
     langBtns.forEach(function (bt) { bt.setAttribute('aria-pressed', bt.dataset.l === L ? 'true' : 'false'); });
   }
   langBtns.forEach(function (bt) {
