@@ -608,6 +608,13 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     }, function () {});
   });
 
+  /* Netlify ফাংশন থেকে MongoDB-র ছবি (artifact ডেটাবেস না থাকলে) */
+  fetch('/api/photos').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !Array.isArray(d.photos) || photoDb) return;
+    userPics = d.photos.map(function (p) { return { src: p.src, caption: '', place: '', id: p.id, user: true }; });
+    refreshPics(); renderGrid();
+  }).catch(function () {});
+
   /* এক ওভার */
   var outs = [0, 1, 1, 2, 3, 4, 4, 6, 'W'], hist = [];
   var ballsEl = document.getElementById('balls'), scoreEl = document.getElementById('score'), sayEl = document.getElementById('say'), bowlBtn = document.getElementById('bowl');

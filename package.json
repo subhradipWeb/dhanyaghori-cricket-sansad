@@ -1,0 +1,8 @@
+{
+  "name": "dhanyaghori-cricket-sansad",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "mongodb": "6.10.0"
+  }
+}
