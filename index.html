@@ -80,7 +80,7 @@ nav .langbar { justify-content: flex-end; padding-bottom: .45rem; }
 /* গ্যালারি: বাঁ থেকে ডান দিকে সরে যাওয়া স্লাইডার */
 .strip { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; padding: .6rem 0 1.2rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .strip::-webkit-scrollbar { display: none; }
-.strip .shot { flex: 0 0 clamp(210px, 26vw, 290px); }
+.strip .shot { flex: 0 0 clamp(260px, 34vw, 380px); }
 /* সোশ্যাল আইকন */
 .social { display: flex; gap: .6rem; align-items: center; }
 .social a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(10px); transition: transform .25s, box-shadow .25s, background .25s; }
@@ -327,21 +327,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     <div class="wrap">
       <h2 class="rv" data-k="hg">ফটো <em>গ্যালারি</em></h2>
       <p class="sub rv">রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানের মুহূর্তগুলো। ছবিতে ট্যাপ করলে বড় পর্দায় দেখা যাবে।</p>
-      <form class="glow upcard rv" id="upform" novalidate hidden>
-        <div class="updrop" id="updrop" role="button" tabindex="0" aria-label="ছবি বাছাই করুন">
-          <span><strong data-u="pick">ছবি বাছাই করুন</strong><br><span class="hint" data-u="hint">JPG বা PNG, যেকোনো আকারের</span></span>
-        </div>
-        <input type="file" id="upfile" accept="image/*" hidden>
-        <div class="upfields">
-          <label for="upcap"><span data-u="cap">ছবির বিবরণ (ঐচ্ছিক)</span>
-            <input type="text" id="upcap" maxlength="120" placeholder="যেমন: ফাইনাল ম্যাচের পুরস্কার বিতরণ"></label>
-          <label for="upplace"><span data-u="place">স্থান</span>
-            <input type="text" id="upplace" maxlength="120" value="ধান্যঘোরী হাইস্কুল গ্রাউন্ড"></label>
-          <p class="uperr" id="uperr" role="alert"></p>
-          <p class="upok" id="upok" role="status" hidden></p>
-          <button class="btn hot" id="upsend" type="submit" data-u="send">ছবি যোগ করুন</button>
-        </div>
-      </form>
       <div class="strip" id="grid" aria-label="ছবির গ্যালারি"></div>
     </div>
   </section>
@@ -521,88 +506,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     requestAnimationFrame(stripTick);
   }
 
-  /* ছবি যোগ করার ফর্ম */
-  var UP = {
-    bn: { pick: 'ছবি বাছাই করুন', hint: 'JPG বা PNG, যেকোনো আকারের', cap: 'ছবির বিবরণ (ঐচ্ছিক)', capPh: 'যেমন: ফাইনাল ম্যাচের পুরস্কার বিতরণ', place: 'স্থান', send: 'ছবি যোগ করুন', sending: 'যোগ হচ্ছে…', need: 'আগে একটি ছবি বাছাই করুন।', notImg: 'শুধু ছবির ফাইল বাছাই করুন।', big: 'ফাইলটি অনেক বড়। ২৫ এমবির ছোট ছবি দিন।', nodb: 'এখন ছবি যোগ করার ব্যবস্থা চালু নেই। একটু পরে আবার চেষ্টা করুন।', read: 'এই ছবিটি পড়া যায়নি। অন্য ছবি দিন।', fail: 'ছবিটি যোগ করা যায়নি। আবার চেষ্টা করুন।', ok: 'ছবিটি যোগ হয়েছে। নিচের গ্যালারিতে দেখুন।', del: 'মুছুন', sure: 'নিশ্চিত?' },
-    en: { pick: 'Choose a photo', hint: 'JPG or PNG, any size', cap: 'Caption (optional)', capPh: 'e.g. Final match award ceremony', place: 'Venue', send: 'Add photo', sending: 'Adding…', need: 'Choose a photo first.', notImg: 'Please choose an image file.', big: 'That file is too large. Choose an image under 25 MB.', nodb: 'Adding photos is not available right now. Please try again later.', read: 'That photo could not be read. Try another.', fail: 'The photo could not be added. Please try again.', ok: 'Photo added. See it in the gallery below.', del: 'Delete', sure: 'Sure?' },
-    hi: { pick: 'फ़ोटो चुनें', hint: 'JPG या PNG, कोई भी आकार', cap: 'विवरण (वैकल्पिक)', capPh: 'जैसे: फ़ाइनल मैच का पुरस्कार वितरण', place: 'स्थान', send: 'फ़ोटो जोड़ें', sending: 'जोड़ा जा रहा है…', need: 'पहले एक फ़ोटो चुनें।', notImg: 'केवल तस्वीर की फ़ाइल चुनें।', big: 'फ़ाइल बहुत बड़ी है। 25 MB से छोटी तस्वीर दें।', nodb: 'अभी फ़ोटो जोड़ने की सुविधा उपलब्ध नहीं है। बाद में फिर कोशिश करें।', read: 'यह फ़ोटो पढ़ी नहीं जा सकी। दूसरी फ़ोटो दें।', fail: 'फ़ोटो जोड़ी नहीं जा सकी। फिर कोशिश करें।', ok: 'फ़ोटो जुड़ गई। नीचे गैलरी में देखें।', del: 'हटाएँ', sure: 'पक्का?' }
-  };
-  var upForm = document.getElementById('upform'), upFile = document.getElementById('upfile'), upDrop = document.getElementById('updrop'), upCap = document.getElementById('upcap'), upPlace = document.getElementById('upplace'), upSend = document.getElementById('upsend'), upErr = document.getElementById('uperr'), upOk = document.getElementById('upok');
-  var upPicked = null, upBusy = false;
-  function applyUp() {
-    var u = UP[L];
-    document.querySelectorAll('#upform [data-u]').forEach(function (el) { el.textContent = u[el.dataset.u]; });
-    upCap.placeholder = u.capPh; upDrop.setAttribute('aria-label', u.pick);
-    upSend.textContent = upBusy ? u.sending : u.send;
-  }
-  function upReset() {
-    upPicked = null; upFile.value = ''; upDrop.classList.remove('has');
-    upDrop.innerHTML = '<span><strong data-u="pick"></strong><br><span class="hint" data-u="hint"></span></span>';
-    upCap.value = ''; applyUp();
-  }
-  function upPick(f) {
-    upErr.textContent = ''; upOk.hidden = true;
-    if (!f) return;
-    if (!/^image\//.test(f.type)) { upErr.textContent = UP[L].notImg; return; }
-    if (f.size > 25 * 1024 * 1024) { upErr.textContent = UP[L].big; return; }
-    upPicked = f;
-    upDrop.classList.add('has'); upDrop.textContent = '';
-    var im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f); upDrop.appendChild(im);
-  }
-  upFile.addEventListener('change', function () { upPick(upFile.files && upFile.files[0]); });
-  upDrop.addEventListener('click', function () { upFile.click(); });
-  upDrop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); upFile.click(); } });
-  ['dragenter', 'dragover'].forEach(function (t) { upDrop.addEventListener(t, function (e) { e.preventDefault(); upDrop.style.borderColor = 'var(--saffron)'; }); });
-  ['dragleave', 'drop'].forEach(function (t) { upDrop.addEventListener(t, function (e) { e.preventDefault(); upDrop.style.borderColor = ''; }); });
-  upDrop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) upPick(f); });
-  function upLoadImage(f) {
-    return new Promise(function (res, rej) {
-      var u = URL.createObjectURL(f), im = new Image();
-      im.onload = function () { URL.revokeObjectURL(u); res(im); };
-      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('read')); };
-      im.src = u;
-    });
-  }
-  function upShrink(im) {
-    var max = 1000, q = 0.78, out = null;
-    for (var pass = 0; pass < 5; pass++) {
-      var sc = Math.min(1, max / Math.max(im.width, im.height));
-      var c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
-      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
-      out = c.toDataURL('image/jpeg', q);
-      if (out.length <= 230000) return out;
-      max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
-    }
-    return out;
-  }
-  upForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (upBusy) return;
-    var u = UP[L];
-    upErr.textContent = ''; upOk.hidden = true;
-    if (!upPicked) { upErr.textContent = u.need; return; }
-    if (!photoDb || !photoEdit) { upErr.textContent = u.nodb; return; }
-    upBusy = true; upSend.disabled = true; applyUp();
-    var guard = setTimeout(function () { finish(u.fail); }, 25000);
-    function finish(msg) {
-      clearTimeout(guard);
-      if (msg) upErr.textContent = msg;
-      upBusy = false; upSend.disabled = false; applyUp();
-    }
-    upLoadImage(upPicked).then(function (im) {
-      var img = upShrink(im);
-      var rec = { img: img, caption: upCap.value.trim(), place: upPlace.value.trim() || PLACE, createdAt: new Date().toISOString() };
-      return photoDb.collection('photos').add(rec).then(function (ref) {
-        userPics.unshift({ src: img, caption: rec.caption, place: rec.place, id: (ref && ref.id) || ('local-' + Date.now()), user: true });
-        refreshPics(); renderGrid();
-        upReset(); upOk.textContent = UP[L].ok; upOk.hidden = false;
-        finish('');
-      });
-    }).catch(function (err) {
-      finish((err && err.message === 'read') ? u.read : u.fail);
-    });
-  });
+  var UP = { bn: { del: 'মুছুন', sure: 'নিশ্চিত?' }, en: { del: 'Delete', sure: 'Sure?' }, hi: { del: 'हटाएँ', sure: 'पक्का?' } };
 
   /* গ্রিড ও লাইটবক্স */
   function renderGrid() {
@@ -678,7 +582,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     return usr.canEdit().then(function (c) { photoEdit = !!c; }, function () {});
   }).then(function () {
     if (!photoDb) return;
-    upForm.hidden = !photoEdit;
     photoDb.collection('photos').orderBy('createdAt', 'desc').limit(300).onSnapshot(function (snap) {
       userPics = snap.docs.map(function (d) {
         var o = d.data() || {};
@@ -742,7 +645,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     document.getElementById('lbx').setAttribute('aria-label', t.close);
     document.getElementById('lbp').setAttribute('aria-label', t.prev);
     document.getElementById('lbn').setAttribute('aria-label', t.next);
-    applyUp();
     renderGrid();
     if (!lb.hidden) show(cur);
     gameRender();
