@@ -77,12 +77,10 @@ nav .langbar { justify-content: flex-end; padding-bottom: .45rem; }
 .udel.arm { background: #c62f3b; border-color: #c62f3b; }
 .udel:disabled { opacity: .6; }
 @media (max-width: 720px) { .upcard { grid-template-columns: minmax(0, 1fr); } }
-/* গ্যালারি: ছবিগুলো একটি গোল বৃত্তে এক দিকে ঘোরে */
-.ring { position: relative; width: min(92vw, 540px); aspect-ratio: 1 / 1; margin: .8rem auto 0; }
-.ring::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; border: 1px dashed var(--glass-b); pointer-events: none; }
-.ring .shot { position: absolute; left: 0; top: 0; width: var(--s, 110px); height: var(--s, 110px); margin: 0; will-change: transform; }
-.ring .shot .tilt { height: 100%; border-radius: 50%; }
-.ring .shot img { aspect-ratio: 1 / 1; border-radius: 50%; }
+/* গ্যালারি: বাঁ থেকে ডান দিকে সরে যাওয়া স্লাইডার */
+.strip { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; padding: .6rem 0 1.2rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.strip::-webkit-scrollbar { display: none; }
+.strip .shot { flex: 0 0 clamp(210px, 26vw, 290px); }
 /* সোশ্যাল আইকন */
 .social { display: flex; gap: .6rem; align-items: center; }
 .social a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(10px); transition: transform .25s, box-shadow .25s, background .25s; }
@@ -344,7 +342,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
           <button class="btn hot" id="upsend" type="submit" data-u="send">ছবি যোগ করুন</button>
         </div>
       </form>
-      <div class="ring" id="grid" aria-label="ছবির গ্যালারি"></div>
+      <div class="strip" id="grid" aria-label="ছবির গ্যালারি"></div>
     </div>
   </section>
 </main>
@@ -507,27 +505,19 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   refreshPics();
   var photoDb = null, photoEdit = false;
   var stripPos = 0, stripLast = 0, stripHover = false, stripFocus = false, stripTouch = 0;
-  var ringAng = 0, ringR = 0, ringS = 0;
-  function ringLayout() {
-    var W = grid.clientWidth; if (!W) return;
-    ringS = Math.round(Math.min(124, W * 0.21));
-    ringR = (W - ringS) / 2 - 6;
-    grid.style.setProperty('--s', ringS + 'px');
-    placeRing();
-  }
-  function placeRing() {
-    var kids = grid.children, n = kids.length; if (!n || !ringR) return;
-    var c = (grid.clientWidth - ringS) / 2;
-    for (var i = 0; i < n; i++) {
-      var a = ringAng + i * 2 * Math.PI / n;
-      kids[i].style.transform = 'translate(' + (c + Math.sin(a) * ringR).toFixed(1) + 'px,' + (c - Math.cos(a) * ringR).toFixed(1) + 'px)';
-      kids[i].style.zIndex = Math.round((1 - Math.cos(a)) * 50);
-    }
-  }
+  function stripHalf() { return grid.scrollWidth / 2; }
+  function stripReset() { var h = stripHalf(); if (h > 0) { stripPos = h; grid.scrollLeft = h; } }
   function stripTick(now) {
     var dt = Math.min(now - stripLast, 50); stripLast = now;
+    var h = stripHalf();
     var hold = stripHover || stripFocus || stripTouch > Date.now() || reduce;
-    if (!hold && ringR) { ringAng += dt * 0.00012; placeRing(); }
+    if (h > 0 && !hold) {
+      if (Math.abs(grid.scrollLeft - stripPos) > 2) stripPos = grid.scrollLeft;
+      stripPos -= dt * 0.045;
+      if (stripPos <= 0) stripPos += h;
+      if (stripPos > h) stripPos -= h;
+      grid.scrollLeft = stripPos;
+    }
     requestAnimationFrame(stripTick);
   }
 
@@ -608,14 +598,15 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     var t = T[L], total = pics.length, u = UP[L];
     grid.textContent = '';
     /* ছবিগুলো দুইবার বসানো হয়, যাতে স্লাইডার নিরবচ্ছিন্নভাবে ঘোরে */
-    pics.forEach(function (p, k) {
+    [false, true].forEach(function (copy) {
+      pics.forEach(function (p, k) {
         var fig = document.createElement('figure'); fig.className = 'shot';
         var tl = document.createElement('div'); tl.className = 'tilt';
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t.aria(k + 1));
         var im = document.createElement('img'); im.src = p.src; im.loading = 'lazy'; im.decoding = 'async';
         im.alt = p.user ? (p.caption || t.club) : t.alt(k + 1);
         b.appendChild(im); tl.appendChild(b);
-        if (p.user && photoEdit) {
+        if (p.user && photoEdit && !copy) {
           var del = document.createElement('button'); del.type = 'button'; del.className = 'udel'; del.textContent = u.del;
           var armed = null;
           del.addEventListener('click', function () {
@@ -625,11 +616,13 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
           });
           tl.appendChild(del);
         }
+        if (copy) { fig.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
         fig.appendChild(tl); grid.appendChild(fig);
         tilt(fig, tl, 6, true);
         (function (idx) { b.addEventListener('click', function () { show(idx); }); })(k);
+      });
     });
-    ringLayout();
+    stripReset();
   }
   function lbText(k) {
     var t = T[L], p = pics[k];
@@ -667,7 +660,6 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   grid.addEventListener('touchend', function () { stripTouch = Date.now() + 1500; }, { passive: true });
   grid.addEventListener('touchcancel', function () { stripTouch = Date.now() + 1500; }, { passive: true });
   stripLast = performance.now();
-  window.addEventListener('resize', ringLayout);
   requestAnimationFrame(stripTick);
   Promise.all([cap('db'), cap('user')]).then(function (r) {
     photoDb = r[0]; var usr = r[1];
