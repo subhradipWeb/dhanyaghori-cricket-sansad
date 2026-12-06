@@ -60,6 +60,10 @@ nav .langbar { justify-content: flex-end; padding-bottom: .45rem; }
 .lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(110deg, var(--saffron), #ff5e62); box-shadow: 0 4px 16px rgba(255,110,60,.45); }
 
 .btn:disabled { opacity: .6; cursor: progress; transform: none; }
+/* মাঠের লোকেশন */
+.loc { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: clamp(1.1rem, 3vw, 1.6rem); }
+.loc b { display: block; font-family: var(--font-display); font-size: 1.3rem; }
+.loc span { color: var(--muted); font-size: .95rem; }
 /* ছবি যোগ করার ফর্ম */
 .upcard { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.4rem; align-items: start; padding: clamp(1.1rem, 3vw, 1.6rem); margin-bottom: 1.6rem; }
 .updrop { position: relative; display: grid; place-items: center; text-align: center; min-height: 190px; padding: 1rem; border: 2px dashed var(--glass-b); border-radius: 16px; background: rgba(255,255,255,.03); cursor: pointer; }
@@ -249,6 +253,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       <li><a href="#cricket">ক্রিকেট</a></li>
       <li><a href="#play">খেলুন</a></li>
       <li><a href="#gallery">গ্যালারি</a></li>
+      <li><a href="#location">মাঠ</a></li>
     </ul>
     <div class="social"></div>
   </div>
@@ -330,6 +335,16 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       <div class="strip" id="grid" aria-label="ছবির গ্যালারি"></div>
     </div>
   </section>
+  <section id="location">
+    <div class="wrap">
+      <h2 class="rv">মাঠের <em>লোকেশন</em></h2>
+      <p class="sub rv">ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।</p>
+      <div class="glow loc rv">
+        <div><b>ধান্যঘোরী হাইস্কুল গ্রাউন্ড</b><span>গুগল ম্যাপে সরাসরি পৌঁছান</span></div>
+        <a class="btn hot" href="https://maps.app.goo.gl/5VNkDiru5v5DZkU86" target="_blank" rel="noopener noreferrer">গুগল ম্যাপে লোকেশন দেখুন</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -398,6 +413,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   };
   var S = {
     en: {
+      'মাঠ': 'Ground', 'মাঠের': 'Ground', 'লোকেশন': 'Location', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'Reach it directly on Google Maps', 'গুগল ম্যাপে লোকেশন দেখুন': 'View location on Google Maps', 'মাঠের লোকেশন': 'Ground location', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'Dhanyaghori High School Ground', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'Dhanyaghori High School Ground. Click the button to open the ground location directly in Google Maps.',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'Dhanyaghori Cricket Sansad', 'ক্রিকেট': 'Cricket', 'খেলুন': 'Play', 'গ্যালারি': 'Gallery',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'Silver Jubilee Year 2026', 'স্থাপিত ১৯৮৮': 'Established 1988',
       'ব্যাট, বল আর মাঠের টানে গ্রামের সবাই এক জায়গায়। ভাইচারা আর সম্প্রীতির বার্তা নিয়ে আমাদের পথচলা।': 'Drawn by the bat, the ball and the field, the whole village comes together. We walk on carrying a message of brotherhood and harmony.',
@@ -415,6 +431,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       'স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬': 'Established 1988 · Silver Jubilee Year 2026'
     },
     hi: {
+      'মাঠ': 'मैदान', 'মাঠের': 'मैदान का', 'লোকেশন': 'स्थान', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'गूगल मैप पर सीधे पहुँचें', 'গুগল ম্যাপে লোকেশন দেখুন': 'गूगल मैप पर स्थान देखें', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'धान्यघोरी हाई स्कूल ग्राउंड', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'धान्यघोरी हाई स्कूल ग्राउंड। बटन दबाने पर सीधे गूगल मैप पर मैदान का स्थान खुलेगा।',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'धान्यघोरी क्रिकेट संसद', 'ক্রিকেট': 'क्रिकेट', 'খেলুন': 'खेलें', 'গ্যালারি': 'गैलरी',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'रजत जयंती वर्ष २०२६', 'স্থাপিত ১৯৮৮': 'स्थापित १९८८',
       'ব্যাট, বল আর মাঠের টানে গ্রামের সবাই এক জায়গায়। ভাইচারা আর সম্প্রীতির বার্তা নিয়ে আমাদের পথচলা।': 'बल्ला, गेंद और मैदान के आकर्षण में पूरा गाँव एक जगह जुटता है। भाईचारे और सौहार्द का संदेश लेकर हम आगे बढ़ रहे हैं।',
