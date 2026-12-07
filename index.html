@@ -232,6 +232,10 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+/* প্রোমো ভিডিও ও ফ্রেম */
+.vframe { position: relative; max-width: 960px; margin: 0 auto; padding: clamp(8px, 1.6vw, 14px); border-radius: 24px; background: linear-gradient(135deg, #ff8a3d, #ffd166 35%, #3ddc97 70%, #ff8a3d); box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); }
+.vframe::after { content: ""; position: absolute; inset: 6px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.55); pointer-events: none; }
+.vframe video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
 </style>
 
 <div id="bar"></div>
@@ -252,6 +256,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     <ul>
       <li><a href="#cricket">ক্রিকেট</a></li>
       <li><a href="#play">খেলুন</a></li>
+      <li><a href="#video">ভিডিও</a></li>
       <li><a href="#gallery">গ্যালারি</a></li>
       <li><a href="#location">মাঠ</a></li>
     </ul>
@@ -328,6 +333,18 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   </section>
 
 
+  <section id="video">
+    <div class="wrap">
+      <h2 class="rv">প্রোমো <em>ভিডিও</em></h2>
+      <p class="sub rv">ধান্যঘোরী ক্রিকেট সংসদের প্রোমো ভিডিও, গানসহ।</p>
+      <div class="vframe rv">
+        <video controls playsinline preload="metadata" poster="videos/promo-poster.jpg" aria-label="ধান্যঘোরী ক্রিকেট সংসদ প্রোমো ভিডিও">
+          <source src="videos/promo.mp4" type="video/mp4">
+          আপনার ব্রাউজার ভিডিও চালাতে পারছে না।
+        </video>
+      </div>
+    </div>
+  </section>
   <section id="gallery">
     <div class="wrap">
       <h2 class="rv" data-k="hg">ফটো <em>গ্যালারি</em></h2>
