@@ -526,7 +526,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   var grid = document.getElementById('grid'), cur = 0;
   var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
   var base = [], userPics = [], pics = [];
-  for (var i = 1; i <= N; i++) var nm = (i < 10 ? '0' + i : i) + '.jpg'; base.push({ src: 'img/photo-' + nm, thumb: 'img/thumb/photo-' + nm, user: false });
+  for (var i = 1; i <= N; i++) { var nm = (i < 10 ? '0' + i : i) + '.jpg'; base.push({ src: 'img/photo-' + nm, thumb: 'img/thumb/photo-' + nm, user: false }); }
   function refreshPics() { pics = userPics.concat(base); }
   refreshPics();
   var photoDb = null, photoEdit = false;
