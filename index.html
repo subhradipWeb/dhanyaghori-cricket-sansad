@@ -273,6 +273,22 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
 .nlist small { display: block; margin-top: .25rem; color: var(--muted); font-size: .85rem; }
 .nempty { text-align: center; color: var(--muted); margin: 1rem 0 0; }
 @media (prefers-reduced-motion: reduce) { .bell { animation: none; } }
+/* নতুন হেডার: সবুজ-নীল-কমলা গ্রেডিয়েন্ট, সোনালি বর্ডার, প্রতিটি মেনুর আলাদা রং */
+nav { background: linear-gradient(100deg, rgba(9,58,36,.94), rgba(10,19,50,.94) 55%, rgba(48,20,8,.92)); box-shadow: 0 12px 30px -14px rgba(0,0,0,.8); border-bottom: 0; }
+nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #ff8a3d, #ffd166 35%, #43c463 65%, #4d8dff); }
+nav .brand span { background: linear-gradient(90deg, #ffd166, #ff8a3d 55%, #7dfc9c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav .brand img { box-shadow: 0 0 0 2px #ffd166, 0 0 14px rgba(255,209,102,.45); }
+nav ul li:nth-child(1) { --c: #ff8a3d; } nav ul li:nth-child(2) { --c: #43c463; } nav ul li:nth-child(3) { --c: #ffd166; }
+nav ul li:nth-child(4) { --c: #4d8dff; } nav ul li:nth-child(5) { --c: #ff5e8a; } nav ul li:nth-child(6) { --c: #7dfc9c; }
+nav ul a { display: inline-flex; align-items: center; gap: .42rem; color: #e8efff; border: 1px solid transparent; }
+nav ul a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #ffd166); box-shadow: 0 0 8px var(--c, #ffd166); }
+nav ul a:hover { color: #fff; background: rgba(255,255,255,.06); border-color: var(--c, #ffd166); }
+.lang { background: rgba(255,255,255,.08); border-color: rgba(255,209,102,.35); }
+.lang button[aria-pressed="true"] { color: #0a1332; background: linear-gradient(110deg, #ffd166, #43c463); box-shadow: 0 4px 16px rgba(255,209,102,.4); }
+/* হেডারের লেখার নতুন স্টাইল */
+nav .brand span { font-family: var(--font-display); font-size: 1.22rem; font-weight: 800; letter-spacing: .035em; text-shadow: 0 2px 14px rgba(255,209,102,.25); }
+nav ul a { font-weight: 600; letter-spacing: .03em; font-size: .94rem; }
+nav ul a:hover { text-decoration: underline; text-decoration-color: var(--c, #ffd166); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 </style>
 </head>
 <body>
