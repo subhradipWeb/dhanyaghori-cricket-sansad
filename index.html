@@ -318,6 +318,14 @@ nav.open ul li:nth-child(1) { animation-delay: 0ms; } nav.open ul li:nth-child(2
 nav.open ul li:nth-child(4) { animation-delay: 180ms; } nav.open ul li:nth-child(5) { animation-delay: 240ms; } nav.open ul li:nth-child(6) { animation-delay: 300ms; }
 @keyframes pop { from { opacity: 0; transform: translateX(16px) scale(.5); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { nav.open ul li { animation: none; } .mtoggle { transition: none; } }
+/* ফুটার যোগাযোগ */
+.contact { display: grid; justify-items: center; gap: .6rem; margin-top: 1.2rem; }
+.contact .ch { font-family: var(--font-display); color: var(--fg); font-size: 1.05rem; margin: 0; }
+.ct { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; padding: .55rem 1rem; border-radius: 12px; background: var(--glass); color: var(--fg); text-decoration: none; font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.ct.mail { border: 1.5px solid var(--saffron); }
+.ct.tel { border: 1.5px solid var(--green); }
+.ct small { color: var(--muted); font-weight: 500; font-size: .82rem; }
+.ct:hover { background: rgba(255,255,255,.1); }
 </style>
 </head>
 <body>
@@ -486,7 +494,7 @@ nav.open ul li:nth-child(4) { animation-delay: 180ms; } nav.open ul li:nth-child
 </main>
 
 <footer>
-  <div class="wrap"><div class="social"></div><b>ধান্যঘোরী ক্রিকেট সংসদ</b><br>স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬</div>
+  <div class="wrap"><div class="social"></div><b>ধান্যঘোরী ক্রিকেট সংসদ</b><br>স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬<div class="contact"><p class="ch">যোগাযোগ</p><a class="ct mail" href="mailto:dhanyaghoricricketsamsad@gmail.com"><small>ইমেইল</small>dhanyaghoricricketsamsad@gmail.com</a><a class="ct tel" href="tel:+918944871028"><small>মোবাইল</small>+91 8944871028</a></div></div>
 </footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ছবি বড় করে দেখা">
@@ -577,6 +585,9 @@ nav.open ul li:nth-child(4) { animation-delay: 180ms; } nav.open ul li:nth-child
       "ছবি বড় করে দেখা": "Photo viewer",
       "ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988": "Dhanyaghori Cricket Sansad logo: bat and ball, two white doves, DCS letters, ESTD 1988",
       'মেনু': 'Menu',
+      'যোগাযোগ': 'Contact',
+      'ইমেইল': 'Email',
+      'মোবাইল': 'Mobile',
       'মাঠ': 'Ground', 'মাঠের': 'Ground', 'লোকেশন': 'Location', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'Reach it directly on Google Maps', 'গুগল ম্যাপে লোকেশন দেখুন': 'View location on Google Maps', 'মাঠের লোকেশন': 'Ground location', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'Dhanyaghori High School Ground', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'Dhanyaghori High School Ground. Click the button to open the ground location directly in Google Maps.',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'Dhanyaghori Cricket Sansad', 'ক্রিকেট': 'Cricket', 'খেলুন': 'Play', 'গ্যালারি': 'Gallery',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'Silver Jubilee Year 2026', 'স্থাপিত ১৯৮৮': 'Established 1988',
@@ -621,6 +632,9 @@ nav.open ul li:nth-child(4) { animation-delay: 180ms; } nav.open ul li:nth-child
       "ছবি বড় করে দেখা": "तस्वीर देखें",
       "ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988": "धान्यघोरी क्रिकेट संसद का लोगो: बल्ला और गेंद, दो सफ़ेद कबूतर, DCS अक्षर, ESTD 1988",
       'মেনু': 'मेनू',
+      'যোগাযোগ': 'संपर्क',
+      'ইমেইল': 'ईमेल',
+      'মোবাইল': 'मोबाइल',
       'মাঠ': 'मैदान', 'মাঠের': 'मैदान का', 'লোকেশন': 'स्थान', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'गूगल मैप पर सीधे पहुँचें', 'গুগল ম্যাপে লোকেশন দেখুন': 'गूगल मैप पर स्थान देखें', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'धान्यघोरी हाई स्कूल ग्राउंड', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'धान्यघोरी हाई स्कूल ग्राउंड। बटन दबाने पर सीधे गूगल मैप पर मैदान का स्थान खुलेगा।',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'धान्यघोरी क्रिकेट संसद', 'ক্রিকেট': 'क्रिकेट', 'খেলুন': 'खेलें', 'গ্যালারি': 'गैलरी',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'रजत जयंती वर्ष २०२६', 'স্থাপিত ১৯৮৮': 'स्थापित १९८८',
