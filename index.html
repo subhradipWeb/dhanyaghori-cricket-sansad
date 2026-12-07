@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ধান্যঘোরী ক্রিকেট সংসদ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -253,7 +258,24 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
 .pitem span { display: block; font-size: clamp(1.15rem, 4vw, 1.6rem); font-weight: 700; line-height: 1.35; }
 @keyframes pscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ptrack { animation: none; } }
+/* নোটিফিকেশন: ঘণ্টা, সংখ্যাযুক্ত তালিকা */
+.notice-sec { padding-block: 1.6rem .4rem; }
+.nhead { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; }
+.nhead h2 { margin: 0; }
+.bell { position: relative; display: inline-flex; width: 66px; height: 66px; align-items: center; justify-content: center; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-b); color: #ffb830; transform-origin: 50% 12%; animation: ring 4s ease-in-out infinite; }
+.bell svg { width: 30px; height: 30px; }
+.nbadge { position: absolute; top: -5px; right: -5px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 99px; background: #ff5e62; color: #fff; font-style: normal; font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+@keyframes ring { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(16deg); } 86% { transform: rotate(-14deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-4deg); } }
+.nlist { list-style: none; margin: 1.2rem auto 0; padding: 0; max-width: 720px; display: grid; gap: .7rem; }
+.nlist li { display: flex; gap: .9rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-b); }
+.nnum { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; background: linear-gradient(110deg, var(--saffron), #ff5e62); color: #fff; }
+.nlist p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.nlist small { display: block; margin-top: .25rem; color: var(--muted); font-size: .85rem; }
+.nempty { text-align: center; color: var(--muted); margin: 1rem 0 0; }
+@media (prefers-reduced-motion: reduce) { .bell { animation: none; } }
 </style>
+</head>
+<body>
 
 <div id="bar"></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -314,6 +336,16 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     </div>
   </div>
 
+  <section id="notice" class="notice-sec">
+    <div class="wrap">
+      <div class="nhead rv">
+        <span class="bell"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2h-4.4A2.2 2.2 0 0 0 12 22zm7-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><i class="nbadge" id="nbadge">০</i></span>
+        <h2>নতুন নোটিফিকেশন</h2>
+      </div>
+      <ol class="nlist" id="nlist"></ol>
+      <p class="nempty" id="nempty">এখনো কোনো নোটিফিকেশন নেই</p>
+    </div>
+  </section>
   <section id="cricket">
     <div class="wrap">
       <h2 class="rv" data-k="hc">ক্রিকেট খেলাটা <em>কী</em></h2>
@@ -356,7 +388,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       <h2 class="rv">এ বছরের <em>পুরস্কার</em></h2>
       <div class="pboard rv">
         <div class="pboard-in">
-          <p class="pboard-head">পুরস্কার মূল্য<small>রজত জয়ন্তী বর্ষ ২০২৬</small></p>
+          <p class="pboard-head">পুরস্কার মূল্য</p>
           <div class="pwin" aria-label="পুরস্কার মূল্য">
             <div class="ptrack">
               <div class="pgroup">
@@ -473,6 +505,31 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   };
   var S = {
     en: {
+      "পুরস্কার": "Prize",
+      "ভিডিও": "Video",
+      "এ বছরের": "This Year's",
+      "পুরস্কার মূল্য": "Prize Money",
+      "বিজয়ী দল": "Winning Team",
+      "নগদ ১,০০,০০০ টাকা": "Cash Rs 1,00,000",
+      "বিজিত দল": "Runners-up",
+      "নগদ ৭০,০০০ টাকা ও একটি করে ট্রফি": "Cash Rs 70,000 and a trophy each",
+      "প্রোমো": "Promo",
+      "ধান্যঘোরী ক্রিকেট সংসদের প্রোমো ভিডিও, গানসহ।": "Dhanyaghori Cricket Sansad promo video, with song.",
+      "আপনার ব্রাউজার ভিডিও চালাতে পারছে না।": "Your browser cannot play this video.",
+      "নতুন নোটিফিকেশন": "New Notifications",
+      "এখনো কোনো নোটিফিকেশন নেই": "No notifications yet",
+      "ধান্যঘোরী ক্রিকেট সংসদ প্রোমো ভিডিও": "Dhanyaghori Cricket Sansad promo video",
+      "রজত জয়ন্তী বর্ষ ২০২৬ ব্যানার": "Silver Jubilee Year 2026 banner",
+      "রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানে পুরস্কার বিতরণের ছবি, ফুলের সাজসজ্জা সহ": "Prize distribution at the Silver Jubilee Year 2026 event, with floral decoration",
+      "এক ওভার খেলুন": "Play One Over",
+      "ছবির গ্যালারি": "Photo gallery",
+      "ফেসবুকে আমাদের গ্রুপ": "Our group on Facebook",
+      "ইনস্টাগ্রামে আমাদের পেজ": "Our page on Instagram",
+      "বন্ধ করুন": "Close",
+      "আগের ছবি": "Previous photo",
+      "পরের ছবি": "Next photo",
+      "ছবি বড় করে দেখা": "Photo viewer",
+      "ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988": "Dhanyaghori Cricket Sansad logo: bat and ball, two white doves, DCS letters, ESTD 1988",
       'মাঠ': 'Ground', 'মাঠের': 'Ground', 'লোকেশন': 'Location', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'Reach it directly on Google Maps', 'গুগল ম্যাপে লোকেশন দেখুন': 'View location on Google Maps', 'মাঠের লোকেশন': 'Ground location', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'Dhanyaghori High School Ground', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'Dhanyaghori High School Ground. Click the button to open the ground location directly in Google Maps.',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'Dhanyaghori Cricket Sansad', 'ক্রিকেট': 'Cricket', 'খেলুন': 'Play', 'গ্যালারি': 'Gallery',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'Silver Jubilee Year 2026', 'স্থাপিত ১৯৮৮': 'Established 1988',
@@ -491,6 +548,31 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
       'স্থাপিত ১৯৮৮ · রজত জয়ন্তী বর্ষ ২০২৬': 'Established 1988 · Silver Jubilee Year 2026'
     },
     hi: {
+      "পুরস্কার": "पुरस्कार",
+      "ভিডিও": "वीडियो",
+      "এ বছরের": "इस वर्ष के",
+      "পুরস্কার মূল্য": "पुरस्कार राशि",
+      "বিজয়ী দল": "विजेता टीम",
+      "নগদ ১,০০,০০০ টাকা": "नकद ₹1,00,000",
+      "বিজিত দল": "उप-विजेता टीम",
+      "নগদ ৭০,০০০ টাকা ও একটি করে ট্রফি": "नकद ₹70,000 और हर एक को एक ट्रॉफ़ी",
+      "প্রোমো": "प्रोमो",
+      "ধান্যঘোরী ক্রিকেট সংসদের প্রোমো ভিডিও, গানসহ।": "धान्यघोरी क्रिकेट संसद का प्रोमो वीडियो, गाने के साथ।",
+      "আপনার ব্রাউজার ভিডিও চালাতে পারছে না।": "आपका ब्राउज़र यह वीडियो नहीं चला पा रहा है।",
+      "নতুন নোটিফিকেশন": "नई सूचनाएँ",
+      "এখনো কোনো নোটিফিকেশন নেই": "अभी कोई सूचना नहीं है",
+      "ধান্যঘোরী ক্রিকেট সংসদ প্রোমো ভিডিও": "धान्यघोरी क्रिकेट संसद प्रोमो वीडियो",
+      "রজত জয়ন্তী বর্ষ ২০২৬ ব্যানার": "रजत जयंती वर्ष २०२६ बैनर",
+      "রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানে পুরস্কার বিতরণের ছবি, ফুলের সাজসজ্জা সহ": "रजत जयंती वर्ष २०२६ समारोह में पुरस्कार वितरण की तस्वीर, फूलों की सजावट के साथ",
+      "এক ওভার খেলুন": "एक ओवर खेलें",
+      "ছবির গ্যালারি": "तस्वीरों की गैलरी",
+      "ফেসবুকে আমাদের গ্রুপ": "फ़ेसबुक पर हमारा ग्रुप",
+      "ইনস্টাগ্রামে আমাদের পেজ": "इंस्टाग्राम पर हमारा पेज",
+      "বন্ধ করুন": "बंद करें",
+      "আগের ছবি": "पिछली तस्वीर",
+      "পরের ছবি": "अगली तस्वीर",
+      "ছবি বড় করে দেখা": "तस्वीर देखें",
+      "ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988": "धान्यघोरी क्रिकेट संसद का लोगो: बल्ला और गेंद, दो सफ़ेद कबूतर, DCS अक्षर, ESTD 1988",
       'মাঠ': 'मैदान', 'মাঠের': 'मैदान का', 'লোকেশন': 'स्थान', 'গুগল ম্যাপে সরাসরি পৌঁছান': 'गूगल मैप पर सीधे पहुँचें', 'গুগল ম্যাপে লোকেশন দেখুন': 'गूगल मैप पर स्थान देखें', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড': 'धान्यघोरी हाई स्कूल ग्राउंड', 'ধান্যঘোরী হাইস্কুল গ্রাউন্ড। বাটনে ক্লিক করলে সরাসরি গুগল ম্যাপে মাঠের লোকেশন খুলবে।': 'धान्यघोरी हाई स्कूल ग्राउंड। बटन दबाने पर सीधे गूगल मैप पर मैदान का स्थान खुलेगा।',
       'ধান্যঘোরী ক্রিকেট সংসদ': 'धान्यघोरी क्रिकेट संसद', 'ক্রিকেট': 'क्रिकेट', 'খেলুন': 'खेलें', 'গ্যালারি': 'गैलरी',
       'রজত জয়ন্তী বর্ষ ২০২৬': 'रजत जयंती वर्ष २०२६', 'স্থাপিত ১৯৮৮': 'स्थापित १९८८',
@@ -697,17 +779,48 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   });
 
   function cap(n) { try { return (window.claude && window.claude.use) ? window.claude.use(n).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+  /* নোটিফিকেশন: notifications.json থেকে পড়ে ১, ২, ৩ ... করে দেখায় */
+  var NOTICES = [];
+  function renderNotices() {
+    var list = document.getElementById('nlist'); if (!list) return;
+    list.textContent = '';
+    NOTICES.forEach(function (n, i) {
+      var li = document.createElement('li');
+      var num = document.createElement('span'); num.className = 'nnum'; num.textContent = bn(i + 1);
+      var box = document.createElement('div');
+      var p = document.createElement('p'); p.textContent = (L === 'en' && n.en) || (L === 'hi' && n.hi) || n.text; box.appendChild(p);
+      if (n.date) { var sm = document.createElement('small'); sm.textContent = n.date; box.appendChild(sm); }
+      li.appendChild(num); li.appendChild(box); list.appendChild(li);
+    });
+    document.getElementById('nbadge').textContent = bn(NOTICES.length);
+    document.getElementById('nempty').hidden = NOTICES.length > 0;
+  }
+  fetch('notifications.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+    NOTICES = Array.isArray(d) ? d.filter(function (x) { return x && typeof x.text === 'string' && x.text.trim(); }) : [];
+    renderNotices();
+  }).catch(function () {});
+
   /* ভাষা প্রয়োগ */
   var langBtns = document.querySelectorAll('.lang button');
   function apply() {
     var t = T[L];
     document.documentElement.lang = L;
+    /* alt ও aria-label-এর লেখাও ভাষা অনুযায়ী বদলায় (গ্যালারি ও লাইটবক্স বাদে) */
+    document.querySelectorAll('[alt],[aria-label],[title]').forEach(function (el) {
+      if (el.closest('#grid,#lb')) return;
+      ['alt', 'aria-label', 'title'].forEach(function (a) {
+        var cur = el.getAttribute(a); if (!cur) return;
+        el.__o = el.__o || {}; if (el.__o[a] === undefined) el.__o[a] = cur;
+        var orig = el.__o[a];
+        el.setAttribute(a, L === 'bn' ? orig : (S[L][orig] !== undefined ? S[L][orig] : orig));
+      });
+    });
     try { document.title = t.title; } catch (e) {}
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (nd) {
       var p = nd.parentElement;
-      if (!p || p.closest('script,style,#tk,#balls,#score,#say,#bowl,figcaption,#lbcap,[data-to],[data-k],[data-m],.upcard,.udel,.err,#madmin,#mstatus,#mdlmsg,.lang')) return;
+      if (!p || p.closest('script,style,#tk,#balls,#score,#say,#bowl,figcaption,#lbcap,[data-to],[data-k],[data-m],.upcard,.udel,.err,#madmin,#mstatus,#mdlmsg,.lang,#nlist')) return;
       if (nd.__s === undefined) nd.__s = nd.nodeValue;
       var srcText = nd.__s, key = srcText.trim(); if (!key) return;
       var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(srcText), out;
@@ -730,6 +843,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     document.getElementById('lbp').setAttribute('aria-label', t.prev);
     document.getElementById('lbn').setAttribute('aria-label', t.next);
     renderGrid();
+    renderNotices();
     if (!lb.hidden) show(cur);
     gameRender();
     langBtns.forEach(function (bt) { bt.setAttribute('aria-pressed', bt.dataset.l === L ? 'true' : 'false'); });
@@ -799,3 +913,5 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   }
 })();
 </script>
+</body>
+</html>
