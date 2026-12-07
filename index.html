@@ -296,6 +296,16 @@ nav ul a:hover { background: var(--c, #ffd166); color: #0a1332; transform: trans
 nav ul a:active { transform: translateY(0); }
 nav ul a:hover { text-decoration: none; }
 @media (max-width: 520px) { nav ul a { padding: .42rem .6rem; border-radius: 10px; } }
+/* হেডার: উপরে-নিচে সরে, আইকন বাটন */
+nav { transition: transform .35s ease; }
+nav.hide { transform: translateY(-110%); }
+nav ul a { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 14px; }
+nav ul a svg { width: 22px; height: 22px; color: var(--c, #ffd166); transition: color .2s; }
+nav ul a:hover svg { color: #0a1332; }
+nav ul a .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+nav ul a { position: relative; }
+@media (max-width: 520px) { nav ul a { width: 42px; height: 42px; padding: 0; } nav ul a svg { width: 20px; height: 20px; } }
+@media (prefers-reduced-motion: reduce) { nav { transition: none; } }
 </style>
 </head>
 <body>
@@ -316,12 +326,12 @@ nav ul a:hover { text-decoration: none; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="38" height="38"><span>ধান্যঘোরী ক্রিকেট সংসদ</span></a>
     <ul>
-      <li><a href="#cricket">ক্রিকেট</a></li>
-      <li><a href="#play">খেলুন</a></li>
-      <li><a href="#prize">পুরস্কার</a></li>
-      <li><a href="#video">ভিডিও</a></li>
-      <li><a href="#gallery">গ্যালারি</a></li>
-      <li><a href="#location">মাঠ</a></li>
+      <li><a href="#cricket" title="ক্রিকেট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 6.5c2 2.6 2 8.4 0 11M16.5 6.5c-2 2.6-2 8.4 0 11"/></svg><span class="sr">ক্রিকেট</span></a></li>
+      <li><a href="#play" title="খেলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 4v16M12 4v16M16 4v16M5 4h5M14 4h5"/></svg><span class="sr">খেলুন</span></a></li>
+      <li><a href="#prize" title="পুরস্কার"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4v3h-4"/></svg><span class="sr">পুরস্কার</span></a></li>
+      <li><a href="#video" title="ভিডিও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span class="sr">ভিডিও</span></a></li>
+      <li><a href="#gallery" title="গ্যালারি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span class="sr">গ্যালারি</span></a></li>
+      <li><a href="#location" title="মাঠ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span class="sr">মাঠ</span></a></li>
     </ul>
     <div class="social"></div>
   </div>
@@ -823,6 +833,18 @@ nav ul a:hover { text-decoration: none; }
     renderNotices();
   }).catch(function () {});
 
+  /* হেডার: নিচে নামলে সরে যায়, উপরে উঠলে ফিরে আসে */
+  (function () {
+    var nv = document.querySelector('nav'), last = 0, busy = false;
+    window.addEventListener('scroll', function () {
+      if (busy) return; busy = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY;
+        if (y > last && y > 140) nv.classList.add('hide'); else nv.classList.remove('hide');
+        last = Math.max(0, y); busy = false;
+      });
+    }, { passive: true });
+  })();
   /* ভাষা প্রয়োগ */
   var langBtns = document.querySelectorAll('.lang button');
   function apply() {
