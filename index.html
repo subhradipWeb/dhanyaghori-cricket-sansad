@@ -239,6 +239,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
 /* রজত জয়ন্তী ব্যানার */
 .jbanner { padding-block: 1.2rem; }
 .jbanner img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 22px 50px -22px rgba(0,0,0,.6); }
+@media (max-width: 700px) { .glow { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.07); } }
 </style>
 
 <div id="bar"></div>
@@ -255,7 +256,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     </div>
   </div>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="38" height="38"><span>ধান্যঘোরী ক্রিকেট সংসদ</span></a>
+    <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="38" height="38"><span>ধান্যঘোরী ক্রিকেট সংসদ</span></a>
     <ul>
       <li><a href="#cricket">ক্রিকেট</a></li>
       <li><a href="#play">খেলুন</a></li>
@@ -282,7 +283,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     </div>
     <div class="logo-stage" id="logoStage">
       <div class="tilt" id="logoTilt">
-        <div class="orb"><img src="img/logo.png" alt="ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988" width="380" height="380"></div>
+        <div class="orb"><img src="img/logo.webp" alt="ধান্যঘোরী ক্রিকেট সংসদের লোগো: ব্যাট ও বল, দুটি সাদা পায়রা, DCS অক্ষর, ESTD 1988" width="380" height="380"></div>
       </div>
     </div>
   </div>
@@ -525,7 +526,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   var grid = document.getElementById('grid'), cur = 0;
   var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
   var base = [], userPics = [], pics = [];
-  for (var i = 1; i <= N; i++) base.push({ src: 'img/photo-' + (i < 10 ? '0' + i : i) + '.jpg', user: false });
+  for (var i = 1; i <= N; i++) var nm = (i < 10 ? '0' + i : i) + '.jpg'; base.push({ src: 'img/photo-' + nm, thumb: 'img/thumb/photo-' + nm, user: false });
   function refreshPics() { pics = userPics.concat(base); }
   refreshPics();
   var photoDb = null, photoEdit = false;
@@ -558,7 +559,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
         var fig = document.createElement('figure'); fig.className = 'shot';
         var tl = document.createElement('div'); tl.className = 'tilt';
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t.aria(k + 1));
-        var im = document.createElement('img'); im.src = p.src; im.loading = 'lazy'; im.decoding = 'async';
+        var im = document.createElement('img'); im.src = p.thumb || p.src; im.width = 640; im.height = 480; im.loading = 'lazy'; im.decoding = 'async';
         im.alt = p.user ? (p.caption || t.club) : t.alt(k + 1);
         b.appendChild(im); tl.appendChild(b);
         if (p.user && photoEdit && !copy) {
