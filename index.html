@@ -240,6 +240,19 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
 .jbanner { padding-block: 1.2rem; }
 .jbanner img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 22px 50px -22px rgba(0,0,0,.6); }
 @media (max-width: 700px) { .glow { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.07); } }
+/* পুরস্কার বোর্ড: লেখা নিচ থেকে উপরে ওঠে */
+.pboard { max-width: 640px; margin: 0 auto; padding: 14px; border-radius: 26px; background: linear-gradient(145deg, #d4a24c, #7a4b12 40%, #e9c46a 60%, #6b3f10); box-shadow: 0 26px 60px -22px rgba(0,0,0,.7); }
+.pboard-in { border-radius: 16px; background: radial-gradient(ellipse at 50% 0%, #2a1c12, #130c07 75%); border: 2px solid rgba(255,230,160,.35); padding: 1.2rem 1rem; text-align: center; color: #fff4dc; }
+.pboard-head { font-family: var(--font-display); font-size: clamp(1.3rem, 4vw, 1.8rem); color: #ffd166; margin: 0 0 .2rem; }
+.pboard-head small { display: block; font-size: .95rem; color: #f5e3b3; font-weight: 600; margin-top: .25rem; }
+.pwin { position: relative; height: 240px; overflow: hidden; margin-top: .8rem; border-radius: 12px; background: rgba(0,0,0,.25); -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.ptrack { animation: pscroll 16s linear infinite; }
+.pwin:hover .ptrack, .pwin:focus-within .ptrack { animation-play-state: paused; }
+.pgroup { min-height: 240px; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: 0 .8rem; }
+.pitem b { display: block; font-size: clamp(1.1rem, 3.6vw, 1.45rem); color: #ffd166; }
+.pitem span { display: block; font-size: clamp(1.15rem, 4vw, 1.6rem); font-weight: 700; line-height: 1.35; }
+@keyframes pscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ptrack { animation: none; } }
 </style>
 
 <div id="bar"></div>
@@ -260,6 +273,7 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
     <ul>
       <li><a href="#cricket">ক্রিকেট</a></li>
       <li><a href="#play">খেলুন</a></li>
+      <li><a href="#prize">পুরস্কার</a></li>
       <li><a href="#video">ভিডিও</a></li>
       <li><a href="#gallery">গ্যালারি</a></li>
       <li><a href="#location">মাঠ</a></li>
@@ -337,6 +351,28 @@ footer b { font-family: var(--font-display); color: var(--fg); font-size: 1.2rem
   </section>
 
 
+  <section id="prize">
+    <div class="wrap">
+      <h2 class="rv">এ বছরের <em>পুরস্কার</em></h2>
+      <div class="pboard rv">
+        <div class="pboard-in">
+          <p class="pboard-head">পুরস্কার মূল্য<small>রজত জয়ন্তী বর্ষ ২০২৬</small></p>
+          <div class="pwin" aria-label="পুরস্কার মূল্য">
+            <div class="ptrack">
+              <div class="pgroup">
+                <div class="pitem"><b>বিজয়ী দল</b><span>নগদ ১,০০,০০০ টাকা</span></div>
+                <div class="pitem"><b>বিজিত দল</b><span>নগদ ৭০,০০০ টাকা ও একটি করে ট্রফি</span></div>
+              </div>
+              <div class="pgroup" aria-hidden="true">
+                <div class="pitem"><b>বিজয়ী দল</b><span>নগদ ১,০০,০০০ টাকা</span></div>
+                <div class="pitem"><b>বিজিত দল</b><span>নগদ ৭০,০০০ টাকা ও একটি করে ট্রফি</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="jbanner" aria-label="রজত জয়ন্তী বর্ষ ২০২৬ ব্যানার">
     <div class="wrap"><img src="img/banner-jubilee.jpg" alt="রজত জয়ন্তী বর্ষ ২০২৬ অনুষ্ঠানে পুরস্কার বিতরণের ছবি, ফুলের সাজসজ্জা সহ" loading="lazy" width="1600" height="500"></div>
   </section>
